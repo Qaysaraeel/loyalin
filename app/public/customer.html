@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Loyalin — Customer Dashboard</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f1ef;color:#222;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;display:grid;place-items:center;padding:28px 16px}button,input,select{font:inherit}button{cursor:pointer}main{max-width:760px;width:100%}.preview{display:grid;place-items:center;padding:30px 5px 22px;gap:18px}.scene{width:min(100%,510px);aspect-ratio:1.625;perspective:1200px;position:relative;cursor:pointer;outline-offset:8px}.rotator{height:100%;width:100%;position:relative;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.22,.72,.24,1)}.scene.flipped .rotator{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:clamp(20px,17.55px,35px);overflow:hidden;color:#fff;background:#242424;box-shadow:0 18px 32px #25232814,0 5px 10px #25232813;display:flex;flex-direction:column;padding:8px;container-type:inline-size;isolation:isolate}.face.back{transform:rotateY(180deg)}.heading{padding:clamp(10px,3.4cqw,20px) clamp(12px,4.3cqw,23px) clamp(9px,3.2cqw,17px);min-width:0}.heading .name{font-size:clamp(17px,5.2cqw,27px);font-weight:500;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.16}.heading .bio{color:#aaa;font-size:clamp(10px,2.8cqw,14px);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.canvas{position:relative;min-height:0;flex:1;border-radius:clamp(15px,15.99px,28px);overflow:hidden;isolation:isolate;background:var(--gradient);box-shadow:inset 0 1px 1px #ffffff30;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(15px,4.5cqw,26px);--gradient:radial-gradient(ellipse at 79% 37%,#e89059 0%,transparent 52%),radial-gradient(ellipse at 8% 8%,#af6fd4 0%,transparent 59%),radial-gradient(ellipse at 99% 100%,#e7ab71 0%,transparent 45%),linear-gradient(135deg,#2f49ac,#30337f 48%,#9c466e)}.canvas:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.35' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:soft-light}.theme-forest .canvas{--gradient:radial-gradient(ellipse at 95% 0%,#a0b982 0%,transparent 53%),radial-gradient(ellipse at 65% 100%,#658d65 0%,transparent 56%),linear-gradient(135deg,#133b32,#30594a 52%,#497458)}.theme-berry .canvas{--gradient:radial-gradient(ellipse at 94% 14%,#ef916e 0%,transparent 55%),radial-gradient(ellipse at 12% 9%,#c76488 0%,transparent 52%),linear-gradient(135deg,#642657,#873d76 52%,#b25464)}.brand{display:flex;align-items:center;gap:6px;align-self:flex-start;letter-spacing:-.06em;font-size:clamp(13px,4.3cqw,21px);font-weight:650;color:#fff}.brand img{width:clamp(20px,5.9cqw,30px);height:auto;filter:invert(1);display:block}.progress{font-size:clamp(31px,10.6cqw,54px);font-weight:400;letter-spacing:-.075em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}.progress .target{opacity:.7}.progress .unit{font-size:.43em;letter-spacing:-.025em;opacity:.94;margin-left:8px}.reward{font-size:clamp(11px,3cqw,15px);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}.back .heading{display:flex;justify-content:space-between;align-items:center;min-height:clamp(50px,16cqw,76px)}.back .heading .name{font-size:clamp(15px,4cqw,20px)}.back-progress{font-size:clamp(12px,3.4cqw,17px);color:#e5e5e5;white-space:nowrap}.back .canvas{align-items:center;justify-content:center;padding:clamp(10px,3cqw,18px)}.stamps{width:100%;height:100%;display:grid;grid-template-columns:repeat(var(--cols,5),1fr);grid-template-rows:repeat(var(--rows,2),1fr);align-items:center;justify-items:center;gap:clamp(4px,2cqw,11px)}.stamp{width:min(100%,56px);max-height:100%;aspect-ratio:1;display:grid;place-items:center;border:1.5px dashed #ffffff95;border-radius:50%;color:#ffffffa0;font-size:clamp(10px,3cqw,15px);font-variant-numeric:tabular-nums;background:#ffffff08}.stamp.filled{border:1px solid #fff;background:#fff;color:#302e48;box-shadow:0 3px 10px #151b341c}.stamp.filled img{width:55%;height:auto;opacity:.9}.stamp.last:not(.filled){border-style:solid;font-weight:600;background:#ffffff17}.flip{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid #d0d0cd;border-radius:999px;padding:9px 17px;color:#333}.flip:hover{background:#e7e7e3}.settings{width:min(100%,510px);margin:0 auto;background:#fff;border:1px solid #e3e3df;border-radius:20px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.settings label{display:grid;gap:6px;font-size:12px;color:#5a5b57}.settings input,.settings select{width:100%;min-width:0;border:1px solid #e0e0dd;background:#f7f7f5;border-radius:9px;padding:10px 11px;color:#252525;font-size:14px}.span2{grid-column:1/-1}.palette{display:flex;gap:7px;align-items:center}.swatch{height:30px;width:30px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #d8d8d3;padding:0}.swatch[aria-pressed=true]{box-shadow:0 0 0 2px #202020}.swatch[data-theme=aurora]{background:linear-gradient(135deg,#4152b6,#a86aab,#ed9a57)}.swatch[data-theme=forest]{background:linear-gradient(135deg,#133b32,#a0b982)}.swatch[data-theme=berry]{background:linear-gradient(135deg,#642657,#ef916e)}.settings-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}.settings-title small{font-weight:400;color:#82827c;font-size:11px}.hint{font-size:12px;color:#777;margin:0;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(prefers-reduced-motion:reduce){.rotator{transition:none}}@media(max-width:360px){body{padding:14px 9px}.settings{padding:12px;gap:10px}.settings input,.settings select{padding:8px}}
+
+/* Card material and actual CSS depth. */
+.preview{padding:48px 13px 25px;gap:23px;overflow:visible}
+.scene{perspective:1050px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;--pitch:8deg;--yaw:-17deg;--shine-x:38%;--shine-y:35%;--shadow-w:82%;--shadow-offset:0px;--thickness:6px}
+.scene:active,.scene.dragging{cursor:grabbing}
+.scene::before{content:"";position:absolute;left:50%;bottom:-17px;width:var(--shadow-w);height:38px;transform:translateX(calc(-50% + var(--shadow-offset)));background:radial-gradient(ellipse,#24212638 0%,#24212612 46%,transparent 74%);filter:blur(10px);pointer-events:none}
+.rotator{transform:rotateX(var(--pitch)) rotateY(var(--yaw));transition:transform .45s cubic-bezier(.22,.72,.24,1);pointer-events:none;will-change:transform}
+.scene.dragging .rotator{transition:none}
+.card-core{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.card-core i{position:absolute;inset:0;border-radius:clamp(20px,17.55px,35px);background:var(--edge);border:1px solid #77747b30;transform:translateZ(var(--z));box-shadow:inset 0 0 0 1px #0004}
+ .card-core .wall{position:absolute;display:block;background:linear-gradient(90deg,#161619,#58565b 23%,#302e32 48%,#4a484c 74%,#171719);border:1px solid #77747b25;backface-visibility:visible}
+.card-core .wall-left,.card-core .wall-right{top:clamp(20px,17.55px,35px);bottom:clamp(20px,17.55px,35px);width:calc(var(--thickness) * 2);transform:rotateY(90deg)}
+.card-core .wall-left{left:calc(0px - var(--thickness))}.card-core .wall-right{right:calc(0px - var(--thickness))}
+.card-core .wall-top,.card-core .wall-bottom{left:clamp(20px,17.55px,35px);right:clamp(20px,17.55px,35px);height:calc(var(--thickness) * 2);transform:rotateX(90deg);background:linear-gradient(180deg,#161619,#58565b 23%,#302e32 48%,#4a484c 74%,#171719)}
+.card-core .wall-top{top:calc(0px - var(--thickness))}.card-core .wall-bottom{bottom:calc(0px - var(--thickness))}
+.face{box-shadow:inset 0 1px 1px #ffffff4d,inset 0 -1px 1px #0009,0 0 0 .65px #8a858c52;background:radial-gradient(ellipse at 18% 0%,#414044 0%,transparent 62%),linear-gradient(160deg,#29292a,#171719);border:1px solid #8f8b8b25}
+.face.front{transform:translateZ(var(--thickness))}
+.face.back{transform:rotateY(180deg) translateZ(var(--thickness))}
+.face:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.94' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");background-size:128px 128px;opacity:.16;mix-blend-mode:soft-light}
+.canvas{box-shadow:inset 0 1px 1px #ffffff70,inset 0 -2px 2px #00000038,0 2px 3px #0005;border:1px solid #ffffff38}
+.canvas:before{z-index:0;opacity:.38;mix-blend-mode:overlay;background-size:116px 116px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='116'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E")}
+.canvas:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.48;background:radial-gradient(ellipse at var(--shine-x) var(--shine-y),#ffffff62 0%,#ffffff13 32%,transparent 62%),linear-gradient(120deg,#0003,transparent 37%,#fff1 54%,#0002);mix-blend-mode:soft-light}
+.canvas>*{position:relative;z-index:2}
+.stamp.filled{background:linear-gradient(155deg,#fff,#dedde4);box-shadow:inset 0 1px 1px #fff,0 2px 5px #14102235;border:1px solid #ffffffd0}
+.stamp:not(.filled){box-shadow:inset 0 2px 3px #0002}
+.drag-hint{color:#666866;font-size:12px;letter-spacing:.01em}
+@media all{.preview{padding:35px 12px 22px;gap:19px}.scene{--thickness:5px;perspective:850px}.card-core i{transform:translateZ(calc(var(--z) * .8))}}
+@media(prefers-reduced-motion:reduce){.rotator{transition:none}}
+
+
+/* Premium card accents, restricted to the front surface. */
+.front .canvas{--foil-light:#f5eee0;--foil-mid:#ab9b93;--foil-dark:#6b777f}
+.front .canvas .foil-contours{position:absolute;z-index:1;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden;opacity:.64;
+  background:repeating-radial-gradient(ellipse at 119% 104%,transparent 0 11px,#fff6 12px,transparent 13px 19px);
+  mask-image:linear-gradient(120deg,transparent 0%,transparent 36%,#0008 63%,#000 100%);
+  -webkit-mask-image:linear-gradient(120deg,transparent 0%,transparent 36%,#0008 63%,#000 100%)}
+.front .canvas .foil-contours:after{content:"";position:absolute;inset:0;opacity:.50;background:repeating-radial-gradient(ellipse at 109% -55%,transparent 0 11px,#ffeccb50 12px,transparent 13px 19px);mask-image:linear-gradient(160deg,transparent 12%,#000 72%)}
+.front .canvas .loyalty-foil{position:absolute;right:clamp(15px,4.5cqw,26px);top:clamp(15px,4.5cqw,26px);width:clamp(32px,9.7cqw,48px);aspect-ratio:1.32;border-radius:6px;isolation:isolate;display:grid;grid-template-columns:1fr .85fr 1fr;grid-template-rows:1fr 1fr;gap:1px;overflow:hidden;padding:1px;z-index:3;
+  background:linear-gradient(120deg,#605c5f 0%,#ded7c9 30%,#706b65 64%,#d2c0a6 100%);box-shadow:0 1px 1.5px #0006,inset 0 0 0 1px #fff5;transform:translateZ(0);pointer-events:none}
+.front .canvas .loyalty-foil i{display:block;background:linear-gradient(135deg,var(--foil-light),#b9b5b5 28%,#faf0de 49%,var(--foil-mid) 70%,var(--foil-light));border-radius:1.5px;box-shadow:inset 0 1px .5px #fff8,inset 0 -1px .5px #7f6e6528}
+.front .canvas .loyalty-foil i:nth-child(2),.front .canvas .loyalty-foil i:nth-child(5){background:linear-gradient(125deg,#d6d8d7,#f8f1dd 48%,#a6a6a5)}
+.front .canvas .loyalty-foil:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--shine-x) var(--shine-y),#fff9 0%,transparent 65%),repeating-linear-gradient(0deg,transparent 0 1px,#ffffff0b 1px 2px);mix-blend-mode:soft-light;pointer-events:none}
+.front .brand{gap:7px;text-shadow:0 1px 1px #0002}
+.front .progress{text-shadow:0 1px 1px #0002}
+.front .reward{color:#fff;text-shadow:0 1px 2px #10152655}
+
+
+/* Loyalty-specific identity; a 12-digit display number, not a payment credential. */
+.front .canvas{gap:3px}
+.front .card-identity{display:flex;align-items:center;gap:clamp(5px,1.8cqw,10px);white-space:nowrap;color:#fff;align-self:flex-start;min-width:0;font-variant-numeric:tabular-nums}
+.front .id-label{font-size:clamp(8px,1.95cqw,10px);letter-spacing:.075em;font-weight:550;opacity:.82}
+.front .id-number{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:clamp(12px,3.55cqw,18px);letter-spacing:.09em;line-height:1.1;color:#fff;text-shadow:0 1px 1px #31224565;font-weight:450}
+.new-card{font-size:11px;font-weight:500;color:#373735;background:#f5f5f3;border:1px solid #d8d8d4;border-radius:7px;padding:6px 9px;white-space:nowrap}.new-card:hover{background:#eaeae7}.new-card:focus-visible{outline:2px solid #555;outline-offset:2px}
+@media all{.front .canvas{gap:1px;padding:12px}.front .card-identity{gap:6px}.front .id-number{letter-spacing:.055em}}
+
+
+/* Identity at upper left, brand mark at lower right. */
+.front .canvas{gap:7px;justify-content:space-between;--mark-size:clamp(25px,7.7cqw,39px)}
+.front .card-identity{flex-direction:column;align-items:flex-start;gap:4px;padding-right:clamp(42px,13cqw,65px);max-width:100%}
+.front .id-label{font-size:clamp(9px,2.05cqw,11px);letter-spacing:.115em;opacity:.8}
+.front .id-number{font-size:clamp(12px,3.7cqw,19px);letter-spacing:.08em;line-height:1.15}
+.front .canvas .brand{position:absolute;bottom:clamp(13px,4.5cqw,26px);right:clamp(15px,4.5cqw,26px);margin:0;display:grid;place-items:center;width:var(--mark-size);height:var(--mark-size);z-index:3;opacity:.94;pointer-events:none}
+.front .canvas .brand img{width:100%;height:100%;object-fit:contain;filter:invert(1) drop-shadow(0 1px 1px #0002)}
+.front .progress{font-size:clamp(31px,10.8cqw,55px);line-height:1.03}
+.front .canvas > div:has(> .progress){padding-right:calc(var(--mark-size) + 12px);min-width:0;max-width:100%}
+.front .reward{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2;margin-top:6px}
+@media all{.front .canvas{gap:4px;--mark-size:25px}.front .card-identity{gap:3px}.front .id-number{letter-spacing:.055em}.front .canvas .brand{bottom:12px;right:12px}.front .reward{margin-top:3px}}
+
+
+/* Premium reverse: textured satin surface and pressed metal stamp medallions. */
+.back .heading{padding-top:clamp(10px,3.4cqw,20px);padding-bottom:clamp(8px,2.7cqw,14px)}
+.back .back-progress{font-variant-numeric:tabular-nums;font-size:clamp(11px,3.1cqw,15px);font-weight:500;letter-spacing:.025em;color:#ddd9d3}
+.back .canvas{position:relative;justify-content:center;align-items:center;padding:clamp(10px,3.25cqw,19px);background:linear-gradient(138deg,#17162375,#181824a1),var(--gradient);border:1px solid #ffffff30;box-shadow:inset 0 1px 2px #ffffff44,inset 0 -2px 4px #0006,0 2px 3px #0006}
+.back .canvas:before{opacity:.43;mix-blend-mode:overlay}
+.back .canvas:after{opacity:.38}
+.back .stamps{--stamp-gap:clamp(4px,1.65cqw,9px);container-type:size;flex:1 1 0;width:100%;height:100%;min-height:0;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));grid-template-rows:repeat(var(--rows,2),minmax(0,1fr));gap:var(--stamp-gap);align-items:center;justify-items:center}
+.back .stamp{position:relative;isolation:isolate;--coin-size:min(72px,calc(100cqw / var(--cols) - 6px),calc(100cqh / var(--rows) - 6px));width:var(--coin-size);height:var(--coin-size);max-width:100%;max-height:100%;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:50%;border:1px solid #ffffff35;font-size:clamp(9px,calc(var(--coin-size)*.24),16px);letter-spacing:-.025em;font-weight:500;font-variant-numeric:tabular-nums;color:#f2e9e9bd;text-shadow:0 1px 2px #0008,0 -1px #ffffff10;
+  background:radial-gradient(circle at 50% 64%,#ffffff09 0%,#ffffff06 55%,#0004 90%),linear-gradient(140deg,#1a192b45,#0909126b);box-shadow:inset 1px 2px 4px #0504109a,inset -1px -1px 2px #ffffff28,0 1px 1px #fff2}
+.back .stamp:before{content:"";position:absolute;inset:13%;border-radius:50%;border:1px solid #ffffff1e;box-shadow:0 1px 0 #0004,inset 0 1px 0 #0003;pointer-events:none;z-index:-1}
+.back .stamp:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:.28;background:repeating-radial-gradient(circle at center,transparent 0 1.1px,#ffffff17 1.4px 1.65px,transparent 1.9px 3px);mix-blend-mode:overlay}
+.back .stamp.filled{color:#493d32;border:1px solid #f9ebd3;transform:scale(.97);background:radial-gradient(ellipse at 25% 16%,#fff6df 0%,transparent 56%),conic-gradient(from 35deg,#d8c1a0,#f7ead5,#a8967c,#f3e4cd,#bba88b,#e9d5b3,#f6ead6,#d8c1a0);box-shadow:0 1px 0 #6b5c48,0 3px 0 #88735a,0 5px 6px #0d0a164f,inset 0 1px 1px #fff8,inset 0 -1px 2px #8d79597d}
+.back .stamp.filled:before{inset:9%;z-index:0;border:1px solid #9883657a;box-shadow:0 1px 0 #fff9,inset 0 1px 0 #fff6;background:radial-gradient(ellipse at 30% 15%,#fffbf061,transparent 62%),linear-gradient(145deg,#ead8bd,#c9b294 58%,#efe1c9);}
+.back .stamp.filled:after{opacity:.5;background:repeating-conic-gradient(from 12deg,#fff2 0deg .45deg,#30201016 .65deg 1deg,transparent 1.25deg 2.6deg);mix-blend-mode:soft-light}
+.back .stamp.filled img{position:relative;z-index:2;width:47%;height:auto;opacity:.91;filter:brightness(0) invert(.31) sepia(.25) saturate(.8) drop-shadow(0 .75px 0 #fff9) drop-shadow(0 -.65px 0 #6d543d75)}
+.back .stamp.last:not(.filled){color:#ffe4a9;border:1px solid #e7be7a88;background:radial-gradient(circle at 48% 60%,#b385362e,#29223468 76%);box-shadow:inset 1px 2px 4px #100a1190,inset -1px -1px 2px #f7d69626,0 1px 0 #e8b87838}
+.back .stamp.last:not(.filled):before{border-color:#e7b66c45}
+.back .stamp.last.filled{border-color:#ffefb4;background:conic-gradient(from 25deg,#ac762d,#ffedaf,#b68336,#f9df91,#d2a354,#fff0b5,#ac762d);box-shadow:0 1px 0 #6f4a1f,0 3px 0 #a16f2a,0 5px 6px #0d0a1655,inset 0 1px 1px #fff9}
+.back .stamp.last.filled:before{border-color:#9f733f99;background:linear-gradient(145deg,#f9e2a6,#ca9c45 58%,#f9e3a0)}
+@media all{.back .canvas{padding:9px}.back .stamps{--stamp-gap:4px}.back .stamp{--coin-size:min(58px,calc(100cqw / var(--cols) - 4px),calc(100cqh / var(--rows) - 4px))}.back .stamp.filled{box-shadow:0 1px 0 #776247,0 2px 0 #958064,0 3px 4px #0005,inset 0 1px 0 #fff7}}
+
+
+/* Expanded card customization: six palettes, independent optical finishes, and stamp marks. */
+.theme-ocean .canvas{--gradient:radial-gradient(ellipse at 80% 10%,#6ed1ed 0%,transparent 52%),radial-gradient(ellipse at 12% 90%,#353cbd 0%,transparent 58%),linear-gradient(135deg,#102858,#175789 48%,#339fbd)}
+.theme-amber .canvas{--gradient:radial-gradient(ellipse at 90% 12%,#e7b076 0%,transparent 55%),radial-gradient(ellipse at 5% 100%,#713a32 0%,transparent 60%),linear-gradient(135deg,#7a3e22,#b16a31 48%,#d09a54)}
+.theme-graphite .canvas{--gradient:radial-gradient(ellipse at 74% 10%,#777c86 0%,transparent 56%),radial-gradient(ellipse at 0% 100%,#12131a 0%,transparent 69%),linear-gradient(135deg,#272b32,#44474d 52%,#777b81)}
+.finish-pearl .canvas:after{opacity:.72;mix-blend-mode:screen;background:radial-gradient(ellipse at var(--shine-x) var(--shine-y),#f6f1dcb3 0%,#c2f4ff74 18%,#ebc9f856 35%,#f5efbf32 51%,transparent 72%),linear-gradient(145deg,#b8dfff20,transparent 37%,#fce0f240 60%,transparent)}
+.finish-prism .canvas:after{opacity:.68;mix-blend-mode:screen;background:conic-gradient(from var(--yaw) at var(--shine-x) var(--shine-y),#f7d1ff06,#83e5fcb3,#c5ed9899,#fcef9f99,#f4a2bb90,#bdacf67a,#f7d1ff06),repeating-linear-gradient(120deg,transparent 0 28px,#ffffff15 29px,transparent 31px 62px)}
+.finish-chrome .canvas:after{opacity:.78;mix-blend-mode:screen;background:linear-gradient(calc(115deg + var(--yaw)),transparent 0%,#d6e6ff1a 23%,#f8f9ffa6 41%,#a0b3d42e 48%,#f9e6dfc9 52%,#d5e5ff33 61%,transparent 80%),radial-gradient(ellipse at var(--shine-x) var(--shine-y),#e1e9ff4d,transparent 62%)}
+.finish-pearl .front .loyalty-foil{--foil-light:#fff2e9;--foil-mid:#b3c7d7}
+.finish-prism .front .loyalty-foil{--foil-light:#f5e2ff;--foil-mid:#83cbd6}
+.finish-chrome .front .loyalty-foil{--foil-light:#f0f2f8;--foil-mid:#777d8c}
+.settings .option-group{display:grid;gap:8px;min-width:0}.settings .option-label{font-size:12px;color:#5a5b57}
+.color-options,.finish-options,.icon-options{display:grid;gap:6px;min-width:0}.color-options{grid-template-columns:repeat(6,minmax(0,1fr))}.finish-options{grid-template-columns:repeat(4,minmax(0,1fr))}.icon-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+.settings .color-choice,.settings .finish-choice,.settings .icon-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:7px 3px;border:1px solid #e4e4df;border-radius:9px;background:#fafaf8;color:#494a45;font-size:10px;font-weight:500;min-width:0;height:auto;width:100%;box-shadow:none;line-height:1.1;text-align:center}
+.settings .color-choice:hover,.settings .finish-choice:hover,.settings .icon-choice:hover{background:#ededeb}
+.settings .color-choice[aria-pressed=true],.settings .finish-choice[aria-pressed=true],.settings .icon-choice[aria-pressed=true]{border-color:#242424;background:#f0f0ed;box-shadow:inset 0 0 0 .5px #242424;color:#202020}
+.color-sample,.finish-sample{display:block;width:100%;max-width:52px;aspect-ratio:1.8;border-radius:5px;box-shadow:inset 0 0 0 1px #00000010}
+.color-choice[data-theme=aurora],.color-choice[data-theme=forest],.color-choice[data-theme=berry]{background:#fafaf8}
+.color-choice[data-theme=aurora] .color-sample{background:linear-gradient(135deg,#4152b6,#a86aab,#ed9a57)}
+.color-choice[data-theme=forest] .color-sample{background:linear-gradient(135deg,#133b32,#a0b982)}
+.color-choice[data-theme=berry] .color-sample{background:linear-gradient(135deg,#642657,#ef916e)}
+.color-choice[data-theme=ocean] .color-sample{background:linear-gradient(135deg,#22329b,#2391c4,#8ce4ef)}
+.color-choice[data-theme=amber] .color-sample{background:linear-gradient(135deg,#8c4829,#b67135,#ecc492)}
+.color-choice[data-theme=graphite] .color-sample{background:linear-gradient(135deg,#16171c,#4c515d,#9a9da6)}
+.finish-choice[data-finish=matte] .finish-sample{background:linear-gradient(135deg,#5c6068,#93969b)}
+.finish-choice[data-finish=pearl] .finish-sample{background:linear-gradient(125deg,#aabacb,#f9efe8,#d2caed,#e4f4e6)}
+.finish-choice[data-finish=prism] .finish-sample{background:linear-gradient(125deg,#b59bef,#83d8f2,#a1ecb9,#f9e68c,#f09abe)}
+.finish-choice[data-finish=chrome] .finish-sample{background:linear-gradient(125deg,#464956,#cfdbef 34%,#828597 45%,#f8eddf 58%,#6a7585 83%)}
+.settings .icon-choice img{width:20px;height:20px;object-fit:contain;opacity:.85;pointer-events:none}
+@media all{.color-options{grid-template-columns:repeat(3,minmax(0,1fr))}.icon-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* New-stamp impact: press into the socket, recoil, then settle as raised metal. */
+.stamp-demo-actions{display:flex;align-items:center;gap:10px;min-width:0}.settings .add-stamp{border:1px solid #292929;background:#252525;color:#fff;font-size:12px;font-weight:550;padding:10px 15px;border-radius:9px;flex-shrink:0}.settings .add-stamp:hover:not(:disabled){background:#454545}.settings .add-stamp:disabled{opacity:.45;cursor:default}.stamp-status{font-size:11px;color:#646762;line-height:1.3;min-width:0}
+.back .stamp.filled.stamp-new{overflow:visible;animation:stamp-press 720ms cubic-bezier(.22,.72,.24,1) both;will-change:transform,opacity;z-index:5}
+.back .stamp.filled.stamp-new:before,.back .stamp.filled.stamp-new:after{border-radius:50%}
+.back .stamp .stamp-impact{position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #fff0ce;box-shadow:0 0 9px #ffe2a880;pointer-events:none;opacity:0;z-index:4;animation:stamp-impact 470ms 120ms ease-out both}
+.back .stamp .stamp-glint{position:absolute;border-radius:50%;inset:0;background:radial-gradient(circle at 26% 18%,#fff9,transparent 58%);opacity:0;pointer-events:none;z-index:3;animation:stamp-glint 550ms 100ms ease-out both}
+@keyframes stamp-press{0%{transform:translateY(-19px) scale(1.65) rotate(-11deg);opacity:0;box-shadow:0 14px 15px #08051277}18%{opacity:1}39%{transform:translateY(1px) scale(.88) rotate(1deg);box-shadow:0 1px 1px #090612a0}56%{transform:translateY(-3px) scale(1.09) rotate(-1deg)}72%{transform:translateY(0) scale(.95)}100%{transform:translateY(0) scale(.97) rotate(0)}}
+@keyframes stamp-impact{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.68);opacity:0}}
+@keyframes stamp-glint{0%{opacity:0}28%{opacity:.85}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.back .stamp.filled.stamp-new,.back .stamp .stamp-impact,.back .stamp .stamp-glint{animation:none!important}.back .stamp.filled.stamp-new{transform:scale(.97)}.back .stamp .stamp-impact,.back .stamp .stamp-glint{display:none}}
+
+
+/* Completion reward — a brief gold reveal and a persistent unlocked state. */
+.reward-overlay[hidden],.reward-ready[hidden],.reward-sparks[hidden]{display:none!important}
+.back .canvas .reward-overlay{position:absolute;inset:0;border-radius:inherit;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(4px,1.5cqw,8px);padding:clamp(12px,3.5cqw,22px);text-align:center;overflow:hidden;z-index:9;pointer-events:none;color:#fff5d5;background:radial-gradient(ellipse at 50% 12%,#9b702c 0%,#57412c 38%,#201d25 88%);box-shadow:inset 0 0 0 1px #f5d29c91,inset 0 0 35px #f9c66c29}
+.back .canvas .reward-overlay::before{content:"";position:absolute;inset:-65%;background:conic-gradient(from 10deg,transparent 0 17deg,#f8d1811c 19deg 25deg,transparent 28deg 42deg,#f8d18121 44deg 54deg,transparent 58deg 79deg,#ffde9126 81deg 85deg,transparent 89deg);animation:reward-rays 2.4s ease-out both;pointer-events:none}
+.reward-seal{position:relative;display:grid;place-items:center;width:clamp(29px,9cqw,50px);aspect-ratio:1;border-radius:50%;font-size:clamp(20px,6cqw,32px);line-height:1;color:#5c3d16;background:radial-gradient(ellipse at 22% 14%,#fff3c2,transparent 60%),conic-gradient(from 30deg,#d3a04e,#fff0b2,#ae7430,#f9e3a6,#d3a04e);border:1px solid #fff0ba;box-shadow:inset 0 0 0 3px #9a733d45,0 3px 0 #8f6029,0 6px 13px #0004;animation:reward-seal 650ms 120ms cubic-bezier(.2,.8,.2,1) both}
+.reward-over-title{position:relative;font-size:clamp(17px,5cqw,26px);font-weight:600;line-height:1.14;letter-spacing:-.045em;animation:reward-caption 550ms 280ms both}
+.reward-over-detail{position:relative;font-size:clamp(10px,2.9cqw,14px);line-height:1.25;color:#f4e0ba;max-width:95%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;animation:reward-caption 550ms 380ms both}
+.reward-overlay.reward-play{animation:reward-reveal 2.7s both}
+.scene.reward-glow:after{content:"";position:absolute;inset:-5px;border-radius:clamp(24px,19.5px,40px);border:1px solid #ffefc7;box-shadow:0 0 35px #e7b35d8c;pointer-events:none;animation:reward-outline 1.4s ease-out both}
+.reward-sparks{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:visible}
+.reward-sparks i{position:absolute;top:50%;left:50%;width:5px;height:9px;border-radius:1px;background:var(--spark-color);box-shadow:0 0 5px #f7d59370;opacity:0;animation:reward-spark 1.4s var(--spark-delay) cubic-bezier(.12,.62,.24,1) both}
+.reward-sparks i:nth-child(3n){width:7px;height:7px;border-radius:50%}.reward-sparks i:nth-child(4n){width:4px;height:12px}
+.reward-ready{width:min(100%,510px);display:flex;align-items:center;gap:12px;border:1px solid #dbc6a1;background:linear-gradient(115deg,#fff8e8,#f6edd9);color:#5a4428;padding:12px 14px;border-radius:13px;box-shadow:0 4px 10px #92713613}
+.reward-ready-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ffe9ab,#d5ae60);border:1px solid #ac8445;color:#68491e;font-size:21px;box-shadow:inset 0 1px 1px #fff8,0 2px 0 #ad8446}
+.reward-ready strong{display:block;font-size:14px;letter-spacing:-.01em}.reward-ready p{font-size:11px;margin:3px 0 0;line-height:1.3;color:#776248;overflow-wrap:anywhere}.reward-ready-check{margin-left:auto;color:#8a6b38;font-size:17px;font-weight:650}
+.reward-ready.reward-pop{animation:reward-panel 620ms cubic-bezier(.2,.7,.25,1) both}
+@keyframes reward-reveal{0%{opacity:0;transform:scale(.92)}14%{opacity:1;transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.985)}}
+@keyframes reward-rays{from{transform:rotate(-28deg) scale(.92);opacity:.4}to{transform:rotate(30deg) scale(1.12);opacity:1}}
+@keyframes reward-seal{0%{transform:scale(.25) rotate(-24deg);opacity:0}62%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes reward-caption{from{transform:translateY(6px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes reward-outline{0%{opacity:0;transform:scale(.96)}23%{opacity:.95}100%{opacity:0;transform:scale(1.055)}}
+@keyframes reward-spark{0%{opacity:0;left:50%;top:50%;transform:scale(.2) rotate(0)}15%{opacity:1}75%{opacity:1}100%{left:var(--sx);top:var(--sy);opacity:0;transform:scale(.75) rotate(var(--spin))}}
+@keyframes reward-panel{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.reward-overlay,.reward-overlay::before,.reward-overlay *, .reward-sparks i,.scene.reward-glow:after,.reward-ready.reward-pop{animation:none!important}.reward-sparks,.scene.reward-glow:after{display:none!important}}
+
+
+/* Scannable QR view deliberately sits on a flat white surface, separate from the textured rotating card. */
+.show-qr{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 17px;border:1px solid #2b2b2b;border-radius:10px;background:#272727;color:#fff;font-size:12px;font-weight:550;margin-top:-7px}.show-qr:hover{background:#444}.show-qr[aria-expanded=true]{background:#fff;color:#252525;border-color:#d4d4d0}
+.qr-symbol{display:grid;grid-template-columns:repeat(2,6px);grid-template-rows:repeat(2,6px);gap:2px}.qr-symbol i{border:1px solid currentColor;border-radius:1px}.qr-symbol i:last-child{border:0;background:linear-gradient(90deg,currentColor 45%,transparent 45% 65%,currentColor 65%)}
+.qr-panel[hidden]{display:none!important}.qr-panel{width:min(100%,376px);display:grid;justify-items:center;gap:13px;background:#fff;color:#222;border:1px solid #deded8;border-radius:17px;padding:22px 18px;box-shadow:0 6px 18px #2222220a;animation:qr-panel-in 230ms ease-out both;scroll-margin:15px}
+.qr-heading{display:grid;text-align:center;gap:4px}.qr-heading strong{font-size:16px;letter-spacing:-.04em;overflow-wrap:anywhere}.qr-heading span,.qr-panel p{font-size:12px;color:#6c6d67;margin:0;text-align:center}.qr-paper{background:#fff;border:1px solid #e5e5e1;border-radius:12px;padding:8px;display:grid;place-items:center}.qr-paper img{display:block;width:232px;max-width:253.5px;height:auto;image-rendering:pixelated}.qr-identity{font:500 13px ui-monospace,monospace;letter-spacing:.085em;color:#333;font-variant-numeric:tabular-nums}@keyframes qr-panel-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.qr-panel{animation:none}}
+
+
+/* Tactile QR action on the front of the physical card. The modal remains flat for scanning. */
+.front .canvas .card-qr-button{position:absolute;right:clamp(15px,4.5cqw,26px);top:clamp(12px,4.1cqw,24px);width:clamp(30px,9cqw,45px);height:clamp(30px,9cqw,45px);padding:0;margin:0;display:grid;place-items:center;border:1px solid #ffffff67;border-radius:clamp(7px,2cqw,10px);background:linear-gradient(145deg,#ffffff38,#ffffff0c);box-shadow:inset 0 1px 1px #ffffff45,0 2px 4px #16122425;color:#fff;pointer-events:auto;touch-action:manipulation;cursor:pointer;z-index:5}
+.front .canvas .card-qr-button:hover{background:linear-gradient(145deg,#ffffff5f,#ffffff20);box-shadow:inset 0 1px 1px #ffffff80,0 2px 5px #16122435}
+.front .canvas .card-qr-button:active{transform:scale(.94)}.front .canvas .card-qr-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.card-qr-button .qr-symbol{width:clamp(16px,5cqw,25px);aspect-ratio:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3px}.card-qr-button .qr-symbol i{position:relative;border:1.3px solid currentColor;border-radius:1.5px}.card-qr-button .qr-symbol i:not(:last-child):after{content:"";position:absolute;inset:25%;background:currentColor;border-radius:.5px}.card-qr-button .qr-symbol i:last-child{border:0;background:conic-gradient(currentColor 0 25%,transparent 25% 50%,currentColor 50% 75%,transparent 75%)}
+dialog.qr-panel:not([open]){display:none!important}dialog.qr-panel{position:fixed;inset:0;margin:auto;width:min(365px,calc(390px - 34px));max-height:calc(100dvh - 34px);overflow:auto;box-sizing:border-box;padding:30px 22px 25px;border-radius:21px;box-shadow:0 24px 80px #0004;z-index:100;animation:qr-modal-in 230ms cubic-bezier(.2,.7,.25,1) both}dialog.qr-panel::backdrop{background:#1011188c;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.qr-close{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:29px;height:29px;padding:0;border:0;border-radius:50%;background:#f0f0ed;color:#555;font-size:22px;line-height:1;cursor:pointer}.qr-close:hover{background:#e1e1dd}.qr-close:focus-visible{outline:2px solid #777;outline-offset:2px}
+@keyframes qr-modal-in{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){dialog.qr-panel{animation:none}}
+
+
+/* The QR action doubles as a decorative debit-card-style metallic contact chip. */
+.front .canvas .card-qr-button{--chip-highlight:#fff0d3;--chip-mid:#d2b990;--chip-shadow:#9c825b;--chip-ink:#584a34;isolation:isolate;overflow:hidden;width:clamp(40px,11.8cqw,59px);height:auto;aspect-ratio:1.39;border-radius:clamp(6px,1.65cqw,9px);border:1px solid #d6c2a1;color:var(--chip-ink);background:linear-gradient(135deg,var(--chip-highlight),var(--chip-shadow) 50%,var(--chip-mid));box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #6c52395e,0 2px 4px #1a13243b;transition:box-shadow .18s,transform .18s}
+.front .canvas .card-qr-button:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at var(--shine-x) var(--shine-y),#fff9 0%,transparent 65%),repeating-linear-gradient(0deg,#fff2 0px,#fff2 .5px,transparent 1px,transparent 2px);mix-blend-mode:soft-light}
+.card-qr-button .chip-contacts{position:absolute;inset:1px;display:grid;grid-template-columns:1fr .9fr 1fr;grid-template-rows:1fr 1fr;gap:1px;overflow:hidden;border-radius:inherit;background:#76624a75;pointer-events:none}
+.card-qr-button .chip-contacts i{display:block;border-radius:1px;background:linear-gradient(135deg,var(--chip-highlight),var(--chip-mid) 38%,var(--chip-highlight) 52%,var(--chip-shadow) 90%);box-shadow:inset 0 .5px 0 #fff6,inset 0 -.5px 0 #59452f25}
+.card-qr-button .chip-contacts i:nth-child(2),.card-qr-button .chip-contacts i:nth-child(5){background:linear-gradient(135deg,var(--chip-mid),var(--chip-highlight) 61%,var(--chip-shadow))}
+.front .canvas .card-qr-button .qr-symbol{position:relative;z-index:2;width:clamp(17px,4.6cqw,23px);aspect-ratio:1;display:grid;gap:2px;padding:2px;border:1px solid #84705278;border-radius:3px;background:linear-gradient(145deg,var(--chip-highlight),var(--chip-mid));box-shadow:0 .75px 1px #70593d42,inset 0 .5px 0 #fff9;color:var(--chip-ink)}
+.card-qr-button .qr-symbol i{border-width:1px;border-radius:.5px}.card-qr-button .qr-symbol i:not(:last-child):after{inset:25%;border-radius:0}
+.front .canvas .card-qr-button:hover{background:linear-gradient(135deg,var(--chip-highlight),var(--chip-shadow) 50%,var(--chip-mid));box-shadow:inset 0 1px 2px #fff9,0 0 0 1.5px #fff8,0 3px 8px #1a132450}
+.front .canvas .card-qr-button:active{transform:scale(.94);box-shadow:inset 0 1px 3px #6d573c66}
+.finish-pearl .front .canvas .card-qr-button{--chip-highlight:#fff3ed;--chip-mid:#ccced9;--chip-shadow:#a19ab0;--chip-ink:#4e4b60}
+.finish-prism .front .canvas .card-qr-button{--chip-highlight:#f5e3ff;--chip-mid:#b9dce2;--chip-shadow:#afa5cf;--chip-ink:#4d5068}
+.finish-chrome .front .canvas .card-qr-button{--chip-highlight:#fff;--chip-mid:#c9cdd3;--chip-shadow:#848995;--chip-ink:#414650}
+
+
+/* A clean, icon-free contact chip with a gentle interaction cue. */
+.front .canvas .card-qr-button{animation:chip-pulse 3.8s ease-in-out infinite;outline:1px solid #fff0ce32;outline-offset:1px}
+.front .canvas .card-qr-button:after{content:"";position:absolute;z-index:3;inset:-35%;pointer-events:none;background:linear-gradient(115deg,transparent 32%,#fff6 44%,#fffcd7d4 49%,#fff5 54%,transparent 66%);transform:translateX(-110%);animation:chip-sheen 3.8s ease-in-out infinite;mix-blend-mode:screen}
+.front .canvas .card-qr-button:hover,.front .canvas .card-qr-button:focus-visible{animation:none;box-shadow:inset 0 1px 2px #fff9,0 0 0 2px #fff9,0 3px 8px #1a132450;outline-color:#fff5}
+.front .canvas .card-qr-button:active{transform:scale(.94);animation:none}
+.front .canvas .card-qr-button[aria-expanded=true]{animation:none}.front .canvas .card-qr-button[aria-expanded=true]:after{animation:none;opacity:0}
+@keyframes chip-pulse{0%,100%{box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #6c52395e,0 2px 4px #1a13243b,0 0 0 0 #ffe8b600;transform:scale(1)}16%{box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #6c52395e,0 2px 4px #1a13243b,0 0 0 3px #ffe8b655,0 0 10px #ffde9b50;transform:scale(1.035)}36%{box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #6c52395e,0 2px 4px #1a13243b,0 0 0 7px #ffe8b600;transform:scale(1)}45%,95%{transform:scale(1)}}
+@keyframes chip-sheen{0%,6%{transform:translateX(-110%);opacity:0}12%{opacity:.8}32%{transform:translateX(110%);opacity:.8}33%,100%{transform:translateX(110%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.front .canvas .card-qr-button,.front .canvas .card-qr-button:after{animation:none!important}.front .canvas .card-qr-button:after{display:none}.front .canvas .card-qr-button{outline-color:#fff0ce65}}
+
+
+/* Completed-card lifecycle and retained member history. */
+.front .heading{position:relative;padding-right:clamp(100px,35cqw,163px)}.card-cycle{position:absolute;top:clamp(12px,3.6cqw,23px);right:clamp(13px,4.3cqw,23px);color:#d5d2cd;max-width:clamp(80px,29cqw,132px);font-size:clamp(9px,2.5cqw,12px);line-height:1.3;text-align:right;white-space:nowrap}.card-cycle b{display:block;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:1.25em;font-weight:600;letter-spacing:-.02em}
+.scene.cycle-out{animation:card-cycle-out 550ms cubic-bezier(.4,0,.6,1) both;pointer-events:none}.scene.cycle-in{animation:card-cycle-in 650ms cubic-bezier(.16,1,.3,1) both}.settings.cycle-busy{opacity:.83}.card-history[hidden]{display:none!important}.card-history{width:min(100%,510px);display:grid;gap:10px;text-align:left}.history-heading{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#292927}.history-heading span{color:#777;font-size:11px}.history-list{display:grid;gap:8px}.history-row{display:grid;grid-template-columns:clamp(80px,89.7px,112px) minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;background:#fff;border:1px solid #e2e0da;border-radius:13px;animation:history-arrive 420ms ease both}.history-thumb{aspect-ratio:1.6;background:linear-gradient(135deg,#3145a6,#a76ca8,#dd8c54);border:3px solid #2d2c2c;border-radius:9px;color:#fff;padding:7px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 1px 1px #fff6,0 3px 5px #0002}.history-thumb.theme-forest{background:linear-gradient(135deg,#133b32,#a0b982)}.history-thumb.theme-berry{background:linear-gradient(135deg,#642657,#ef916e)}.history-thumb.theme-ocean{background:linear-gradient(135deg,#22329b,#65cadd)}.history-thumb.theme-amber{background:linear-gradient(135deg,#8c4829,#ecc492)}.history-thumb.theme-graphite{background:linear-gradient(135deg,#16171c,#777b81)}.history-thumb span{font-size:8px;letter-spacing:.05em}.history-thumb strong{font-size:clamp(10px,11.7px,14px);font-weight:550;white-space:nowrap}.history-info{display:grid;gap:3px;min-width:0}.history-info>strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.history-id{font:500 10px ui-monospace,monospace;color:#676762;white-space:nowrap}.history-desc{font-size:10px;line-height:1.2;color:#6c6c63;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.history-badge{justify-self:start;background:#f6ead3;color:#795b2e;font-size:10px;padding:3px 6px;border-radius:5px;white-space:nowrap}.history-badge.redeemed{background:#e7f1e8;color:#386747}.history-open,.redeem-demo{border:1px solid #d6d3cd;background:#f5f5f2;color:#353532;padding:8px 9px;border-radius:8px;font-size:11px;font-weight:500;white-space:nowrap}.history-open:hover{background:#e9e7e2}.redeem-demo{background:#292929;color:white;border-color:#292929;width:100%;padding:11px;font-size:12px;white-space:normal}.redeem-demo[hidden]{display:none!important}.redeem-demo:hover{background:#444}
+@keyframes card-cycle-out{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(-43%,20%) scale(.64) rotate(-10deg);opacity:0}}@keyframes card-cycle-in{0%{transform:translate(42%,0) scale(.83) rotate(7deg);opacity:0}100%{transform:translate(0,0) scale(1) rotate(0);opacity:1}}@keyframes history-arrive{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){.history-row{gap:6px;padding:8px;grid-template-columns:75px minmax(0,1fr) auto}.history-open{font-size:10px;padding:6px}.history-id{font-size:9px}}@media(prefers-reduced-motion:reduce){.scene.cycle-out,.scene.cycle-in,.history-row{animation:none!important}}
+
+
+/* History becomes an overlapping deck; opening it reuses the full rotating card. */
+.archive-toolbar[hidden],.settings[hidden]{display:none!important}.archive-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,510px);margin-bottom:-10px}.return-active{background:#fff;color:#333;border:1px solid #deded7;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:550;cursor:pointer}.return-active:hover{background:#e8e8e3}.archive-caption{text-align:right;display:grid;gap:3px}.archive-caption strong{font-size:13px}.archive-caption span{font-size:11px;color:#89632d}.archive-caption span.redeemed{color:#3c7550}
+.history-list{--deck-height:clamp(140px,136.5px,184px);--deck-peek:clamp(40px,39px,49px);display:flex;flex-direction:column;gap:0;padding-bottom:7px;position:relative;isolation:isolate}.deck-card{position:relative;z-index:var(--layer);display:flex;flex-direction:column;text-align:left;width:100%;height:var(--deck-height);border:1px solid #50504f;background:#252525;color:#fff;border-radius:20px;padding:5px;box-shadow:0 -2px 6px #00000012,0 7px 18px #16161628;transition:transform .2s ease,box-shadow .2s ease;cursor:pointer;overflow:hidden}.deck-card+.deck-card{margin-top:calc(var(--deck-peek) - var(--deck-height))}.deck-card:hover{transform:translateY(-4px);box-shadow:0 -4px 10px #0003,0 9px 20px #16161630}.deck-card:focus-visible{outline:2px solid #ac8954;outline-offset:2px;transform:translateY(-4px)}.deck-card[aria-pressed=true]{border-color:#efc77a;box-shadow:0 0 0 2px #b5975b80,0 7px 18px #16161628}
+.deck-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 11px 9px;min-height:var(--deck-peek)}.deck-title{font-size:clamp(12px,12.87px,16px);font-weight:500;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.deck-number{font:500 10px ui-monospace,monospace;color:#ddd8cf;white-space:nowrap}.deck-badge{font-size:10px;white-space:nowrap;border-radius:5px;background:#e9d2a2;color:#4b3521;padding:3px 6px}.deck-badge.redeemed{color:#e1e3df;background:#484c48}
+.deck-art{flex:1;min-height:0;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;border-radius:15px;padding:12px 15px;background:radial-gradient(ellipse at 79% 37%,#e89059 0%,transparent 52%),radial-gradient(ellipse at 8% 8%,#af6fd4 0%,transparent 59%),linear-gradient(135deg,#2f49ac,#30337f 48%,#9c466e);box-shadow:inset 0 1px 1px #fff4}.deck-art.theme-forest{background:radial-gradient(ellipse at 95% 0%,#a0b982 0%,transparent 53%),linear-gradient(135deg,#133b32,#497458)}.deck-art.theme-berry{background:linear-gradient(135deg,#642657,#c76488,#ef916e)}.deck-art.theme-ocean{background:linear-gradient(135deg,#22329b,#2391c4,#8ce4ef)}.deck-art.theme-amber{background:linear-gradient(135deg,#8c4829,#b67135,#ecc492)}.deck-art.theme-graphite{background:linear-gradient(135deg,#16171c,#4c515d,#9a9da6)}
+.deck-art::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 119% 104%,transparent 0 10px,#fff3 11px,transparent 12px 18px);mask-image:linear-gradient(120deg,transparent 25%,#000 100%);pointer-events:none}.deck-art.finish-pearl:after,.deck-art.finish-prism:after,.deck-art.finish-chrome:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.45}.deck-art.finish-pearl:after{background:linear-gradient(125deg,#aabacb55,#f9efe8a0,#d2caed55,#e4f4e655)}.deck-art.finish-prism:after{background:linear-gradient(125deg,#bb9cf066,#83d8f299,#f9e68c55,#f09abe66)}.deck-art.finish-chrome:after{background:linear-gradient(125deg,transparent,#e0e9f4a0 35%,#82859722 45%,#f8eddfaa 58%,transparent 83%)}
+.deck-id{font:500 10px ui-monospace,monospace;letter-spacing:.07em;opacity:.87}.deck-art strong{font-size:clamp(22px,19.5px,31px);line-height:1;font-weight:450;letter-spacing:-.06em}.deck-reward{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.scene.archive-enter{animation:archive-open 440ms cubic-bezier(.17,.74,.25,1) both}@keyframes archive-open{from{opacity:.55;transform:translateY(13px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:360px){.deck-head{gap:5px;padding:7px 7px 8px}.deck-badge{font-size:9px;padding:3px 4px}.deck-number{font-size:9px}}@media(prefers-reduced-motion:reduce){.scene.archive-enter{animation:none}.deck-card{transition:none}}
+
+
+
+:root{color-scheme:light;--ink:#222320;--muted:#797b75;--line:#e8e8e4}
+body{display:block;padding:0;margin:0;min-height:100vh;background:#efefed;color:var(--ink)}
+.phone{width:min(100%,390px);min-height:844px;margin:0 auto;background:#fff;display:flex;flex-direction:column}
+main{max-width:none;width:auto;margin:0}
+.site-header{background:transparent}
+.header-inner{padding:22px 24px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.merchant{font-size:18px;letter-spacing:-.055em;font-weight:650;line-height:1.1}
+.account-button{display:grid;place-items:center;border:0;background:transparent;border-radius:50%;padding:0;color:var(--ink)}
+.avatar{display:grid;place-items:center;background:#eeeee9;color:#44463e;border-radius:50%;width:38px;height:38px;font-size:14px;font-weight:600}
+.account-button:hover .avatar{background:#dfdfd8}
+.dashboard{display:flex;flex-direction:column;flex:1;padding:20px 23px 0}
+.welcome{margin-bottom:24px}
+.welcome h1{font-size:34px;margin:0;font-weight:550;line-height:1.14;letter-spacing:-.06em}
+.dashboard-grid{display:flex;flex-direction:column;gap:42px}
+#card-section{min-width:0}
+.preview{padding:9px 1px 0;gap:18px;width:100%}
+.scene{width:100%;--pitch:5deg;--yaw:-10deg;--thickness:5px;perspective:850px}
+.archive-toolbar{margin:0;align-items:center}
+.archive-caption span{font-size:11px}
+.card-history{width:100%;gap:18px;padding:0}
+.history-heading{display:block}
+.history-heading h2{font-size:19px;letter-spacing:-.04em;margin:0;font-weight:600}
+.history-list{--deck-height:197px;--deck-peek:49px;margin-top:0;padding-bottom:8px}
+.deck-card{border-radius:17px}
+.deck-head{min-height:var(--deck-peek);padding:8px 9px}
+.deck-title{font-size:14px}
+.deck-badge{font-size:10px}
+.deck-art{padding:12px 14px}
+.footer{display:flex;justify-content:center;align-items:center;gap:6px;padding:36px 0 28px;margin-top:auto;color:#8b8c86;font-size:11px}
+.footer img{display:block;width:18px;height:18px;opacity:.7;object-fit:contain}
+.footer strong{color:#4b4d46;font-size:13px;letter-spacing:-.045em;font-weight:650}
+dialog.qr-panel{width:min(326px,calc(100vw - 28px))}
+dialog.qr-panel .qr-paper img{max-width:232px}
+dialog.account-panel{border:1px solid var(--line);background:white;color:var(--ink);border-radius:22px;width:326px;padding:26px;box-shadow:0 24px 80px #0003;position:fixed;margin:auto;inset:0}
+dialog.account-panel::backdrop{background:#16181775;backdrop-filter:blur(4px)}
+.account-panel h2{font-size:21px;letter-spacing:-.045em;margin:0 0 20px}
+.account-panel dl{margin:0;display:grid;gap:16px}
+.account-panel dt{font-size:12px;color:var(--muted);margin-bottom:4px}
+.account-panel dd{margin:0;font-size:15px;font-weight:500}
+.account-panel .verified{font-size:12px;color:#52704b;margin-top:18px;display:block}
+[hidden]{display:none!important}
+button:focus-visible{outline:2px solid #6c8056;outline-offset:4px}
+
+.share-row{display:flex;justify-content:flex-end;margin-top:24px}
+.share-action{border:1px solid #deded9;background:white;color:#262723;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:550}
+.share-action:hover{background:#f3f3ef}
+dialog.sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,390px);max-width:none;max-height:calc(100dvh - 22px);border:0;border-radius:26px 26px 0 0;padding:13px 23px 26px;overflow:auto;background:white;color:#252623;box-shadow:0 -12px 55px #0002}
+dialog.sheet:not([open]){display:none}
+dialog.sheet[open]{animation:sheet-up .32s cubic-bezier(.2,.8,.2,1) both}
+dialog.sheet::backdrop{background:#12130f70;animation:sheet-fade .22s ease both}
+@keyframes sheet-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes sheet-fade{from{opacity:0}to{opacity:1}}
+.grip{width:33px;height:4px;background:#d9dad5;border-radius:4px;margin:0 auto 18px}
+.sheet-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sheet-heading h2{font-size:20px;font-weight:600;letter-spacing:-.045em;margin:0}
+.sheet-close{border:0;background:#f0f0ed;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:#4d4e48;font-size:23px;line-height:1}
+.sheet-status{font-size:12px;color:#8f682a;margin:5px 0 0}
+.sheet-status.redeemed{color:#6b7067}
+.archive-card-wrap{padding:10px 1px 22px}
+.sheet .share-action{display:block;width:100%;border:0;background:#252623;color:#fff;padding:13px;border-radius:12px;font-size:14px}
+.sheet .share-action:disabled,.share-buttons button:disabled{opacity:.45;cursor:default}
+.share-preview{display:block;margin:0 auto 18px;width:222px;max-height:53dvh;aspect-ratio:9/16;object-fit:contain;border-radius:12px;background:#efeee9;box-shadow:0 7px 20px #16141018}
+.share-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-buttons button{border:1px solid #ddddd8;border-radius:12px;padding:12px 8px;background:#fff;color:#282923;font-size:13px;font-weight:550}
+.share-buttons button.primary{background:#252623;color:#fff;border-color:#252623}
+.share-feedback{font-size:12px;color:#6b6d65;text-align:center;min-height:0;margin:8px 0 0}
+.share-feedback:empty{display:none}
+@media(prefers-reduced-motion:reduce){dialog.sheet[open],dialog.sheet::backdrop{animation:none}}
+
+.welcome{margin-bottom:26px}
+.welcome p{font-size:15px;font-weight:450;letter-spacing:-.015em;color:#777972;margin:0 0 7px}
+.welcome h1{font-size:44px;line-height:1.04;font-weight:550;letter-spacing:-.065em}
+.dashboard-grid{gap:28px}
+.share-row{margin-top:15px;justify-content:flex-end}
+.share-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:999px;background:#f4f4f2;padding:8px 13px;font-weight:500;letter-spacing:-.015em;font-size:12px;color:#292a27;min-height:36px}
+.share-action:hover{background:#e8e8e5}
+.share-action svg,.icon-share svg,.share-buttons svg{flex:none}
+dialog#archive-sheet{height:82dvh;min-height:0;max-height:calc(100dvh - 22px);padding-bottom:0;overflow:hidden}
+dialog#archive-sheet[open]{display:flex;flex-direction:column}
+#archive-sheet>.grip,#archive-sheet>.sheet-heading{flex:none}
+.sheet-body{flex:1;min-height:0;margin:0 -23px;padding:0 23px 22px;overflow:hidden auto;overscroll-behavior:contain}
+.sheet-heading{margin-bottom:12px}
+.sheet-heading h2{font-size:20px;font-weight:600}
+.sheet-tools{display:flex;align-items:center;gap:8px}
+.icon-share,.sheet-close{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:0;background:#f3f3f1;color:#343531;flex-shrink:0}
+.icon-share:hover,.sheet-close:hover{background:#e5e5e2}
+.sheet-close{font-size:22px}
+.archive-card-wrap{padding:9px 1px 22px}
+.sheet-history{margin-top:9px}
+.sheet-history h3{font-size:15px;letter-spacing:-.025em;font-weight:600;margin:0 0 10px}
+.share-buttons{gap:8px}
+.share-buttons button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:#f0f0ee;border-radius:14px;min-height:44px;font-size:13px;font-weight:550;color:#252623}
+.share-buttons button.primary{background:#242523;color:#fff}
+
+.dashboard{padding-top:36px}
+.welcome{margin-bottom:24px}
+.greeting-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.welcome h1{font-size:51px;line-height:.98;font-weight:550;letter-spacing:-.068em;margin:0;white-space:nowrap;color:#20211f}
+.welcome p{font-size:15px;font-weight:500;letter-spacing:-.02em;color:#686a64;margin:18px 0 0}
+.greeting-top .account-button{margin-top:3px;flex-shrink:0}
+.greeting-top .avatar{height:60px;width:60px;font-size:22px;font-weight:550;background:#efefeb;color:#3a3b36}
+.sheet-history .history-list{--deck-height:197px;--deck-peek:49px;margin-top:0;padding-bottom:8px}
+
+.phone{background-color:#fff;background-image:repeating-radial-gradient(ellipse at -12% 7%,transparent 0 23px,rgba(44,45,40,.035) 24px,transparent 25px 46px),repeating-radial-gradient(ellipse at 121% 82%,transparent 0 27px,rgba(44,45,40,.027) 28px,transparent 29px 55px);background-repeat:no-repeat}
+
+dialog#share-sheet{padding:14px 0 24px;border-radius:26px 26px 0 0;position:fixed}
+#share-sheet .grip{margin-bottom:21px}
+.sheet-share-close{position:absolute;right:19px;top:23px;background:#e9e9e6;width:30px;height:30px;font-size:20px}
+#share-sheet .share-preview{width:218px;height:auto;max-height:52dvh;border-radius:14px;object-fit:contain;margin:0 auto 22px;box-shadow:0 2px 14px #16141012}
+.share-destinations{border-top:1px solid #e9e9e5;padding:18px 24px 0;display:flex;justify-content:center;align-items:flex-start;gap:20px}
+.destination{display:flex;flex-direction:column;align-items:center;gap:7px;width:81px;border:0;background:none;padding:0;font-size:11px;color:#383935;text-align:center;line-height:1.2}
+.destination-icon{display:grid;place-items:center;width:59px;height:59px;border-radius:16px;background:#ededeb;color:#272823}
+.native-icon{background:#343530;color:#fff}
+.destination:hover .destination-icon{filter:brightness(.94)}
+.destination:disabled{opacity:.4}
+.share-feedback{padding:0 16px}
+
+.share-destinations{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;gap:13px;padding:18px 16px 8px}
+.share-destinations::-webkit-scrollbar{display:none}
+.destination{flex:0 0 67px;scroll-snap-align:center;min-width:0}
+.destination-icon{width:58px;height:58px;border-radius:16px}
+.destination-icon svg{width:30px;height:30px}
+.social-whatsapp{background:#22c965;color:white}.social-instagram{background:linear-gradient(145deg,#674bcb,#c7378b 48%,#f3a448);color:white}
+.social-threads{background:#171717;color:white}.social-tiktok{background:#171717;color:#fff}.social-telegram{background:#2fa9db;color:white}
+
+dialog.account-panel{width:min(344px,calc(100vw - 28px));padding:30px 23px 24px;border:0;border-radius:28px;box-shadow:0 20px 70px #20211e29}
+.profile-close{position:absolute;right:15px;top:15px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:#f2f2ef;color:#666861;font-size:23px;line-height:1}
+.profile-close:hover{background:#e7e7e3}
+.profile-hero{display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 0 26px}
+.profile-avatar{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#eeeee9;color:#44463e;font-size:30px;font-weight:550;letter-spacing:-.04em}
+.account-panel .profile-hero h2{font-size:27px;font-weight:550;letter-spacing:-.045em;margin:0}
+.account-panel dl.profile-details{display:flex;flex-direction:column;gap:0;margin:0;border-top:1px solid #eeeee9}
+.profile-row{padding:15px 0;border-bottom:1px solid #eeeee9}
+.profile-row:last-child{border-bottom:0;padding-bottom:3px}
+.account-panel .profile-row dt{font-size:11px;letter-spacing:.01em;color:#858780;margin-bottom:6px}
+.account-panel .profile-row dd{font-size:15px;font-weight:550;margin:0;display:flex;align-items:center;justify-content:space-between;gap:7px;white-space:nowrap}
+.profile-verified{display:flex;align-items:center;gap:3px;font-weight:500;font-size:10px;color:#56764f;background:#eff4eb;border-radius:999px;padding:5px 7px}
+
+/* Appearance control in the profile modal; card art and exported PNG are independent. */
+.appearance-field{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.appearance-field .appearance-label{display:block;font-size:11px;letter-spacing:.01em;color:var(--muted);margin-bottom:9px}
+.appearance-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#f0f0ed;border-radius:14px;padding:4px}
+.appearance-switch button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;min-width:0;padding:0 5px;border:0;border-radius:11px;background:transparent;color:#686a63;font:inherit;font-size:11px;font-weight:550;cursor:pointer;transition:background .18s,color .18s}
+.appearance-switch button svg{width:16px;height:16px;flex:none}
+.appearance-switch button:hover{background:#e7e7e2;color:#292b25}
+.appearance-switch button[aria-pressed="true"]{background:#fff;color:#292b25;box-shadow:0 1px 4px #24241c16}
+.appearance-switch button:focus-visible{outline:2px solid #9270be;outline-offset:1px}
+html[data-theme="dark"]{color-scheme:dark;--ink:#f2f2ef;--muted:#a5a6a1;--line:#393a3e;--surface:#27282c;--control:#35363a;--control-hover:#414247}
+html[data-theme="dark"] body{background:#141518}
+html[data-theme="dark"] .phone{background-color:#1b1c20;background-image:repeating-radial-gradient(ellipse at -12% 7%,transparent 0 23px,rgba(240,240,245,.045) 24px,transparent 25px 46px),repeating-radial-gradient(ellipse at 121% 82%,transparent 0 27px,rgba(240,240,245,.035) 28px,transparent 29px 55px)}
+html[data-theme="dark"] .welcome h1,html[data-theme="dark"] .history-heading h2{color:var(--ink)}
+html[data-theme="dark"] .welcome p{color:var(--muted)}
+html[data-theme="dark"] .avatar,html[data-theme="dark"] .profile-avatar{background:var(--control);color:var(--ink)}
+html[data-theme="dark"] .account-button:hover .avatar{background:var(--control-hover)}
+html[data-theme="dark"] .footer{color:var(--muted)}
+html[data-theme="dark"] .footer img{filter:invert(1)}
+html[data-theme="dark"] .footer strong{color:#d3d3ce}
+html[data-theme="dark"] dialog.account-panel,html[data-theme="dark"] dialog.sheet,html[data-theme="dark"] .qr-panel{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:0 15px 65px #0006}
+html[data-theme="dark"] dialog.account-panel::backdrop,html[data-theme="dark"] dialog.sheet::backdrop,html[data-theme="dark"] dialog.qr-panel::backdrop{background:#080910a6}
+html[data-theme="dark"] .account-panel dl.profile-details,html[data-theme="dark"] .profile-row,html[data-theme="dark"] .share-destinations{border-color:var(--line)}
+html[data-theme="dark"] .account-panel .profile-row dt,html[data-theme="dark"] .qr-heading span,html[data-theme="dark"] .qr-panel p,html[data-theme="dark"] .share-feedback{color:var(--muted)}
+html[data-theme="dark"] .profile-verified{background:#303e32;color:#a9d6a4}
+html[data-theme="dark"] .qr-identity{color:var(--ink)}
+/* Keep the QR a high-contrast black-on-white, even when the dialog is dark. */
+html[data-theme="dark"] .qr-paper{background:#fff;border-color:#fff;color-scheme:light}
+html[data-theme="dark"] .profile-close,html[data-theme="dark"] .qr-close,html[data-theme="dark"] .sheet-close,html[data-theme="dark"] .icon-share,html[data-theme="dark"] .share-action{background:var(--control);color:var(--ink)}
+html[data-theme="dark"] .profile-close:hover,html[data-theme="dark"] .qr-close:hover,html[data-theme="dark"] .sheet-close:hover,html[data-theme="dark"] .icon-share:hover,html[data-theme="dark"] .share-action:hover{background:var(--control-hover)}
+html[data-theme="dark"] .grip{background:#55565b}
+html[data-theme="dark"] .sheet-status,html[data-theme="dark"] .archive-caption span{color:#e5ba79}
+html[data-theme="dark"] .sheet-status.redeemed,html[data-theme="dark"] .archive-caption span.redeemed{color:#a4c9a4}
+html[data-theme="dark"] .destination{color:#e0e0db}
+html[data-theme="dark"] .save-icon,html[data-theme="dark"] .native-icon{background:var(--control);color:var(--ink)}
+html[data-theme="dark"] .share-preview{background:#333339;box-shadow:0 5px 20px #0004}
+html[data-theme="dark"] .share-buttons button{background:var(--control);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .share-buttons button.primary{background:#594675;color:#fff}
+html[data-theme="dark"] .appearance-switch{background:#1a1b1f}
+html[data-theme="dark"] .appearance-switch button{color:#a8a9ae}
+html[data-theme="dark"] .appearance-switch button:hover{background:#35363b;color:#fff}
+html[data-theme="dark"] .appearance-switch button[aria-pressed="true"]{background:#424049;color:#eee5ff;box-shadow:0 1px 4px #0004}
+
+.profile-verified.pending{color:#80602b;background:#f6eedd}html[data-theme="dark"] .profile-verified.pending{color:#e5ba79;background:#3a3226}
+dialog.qr-panel .qr-paper img{width:min(232px,calc(100vw - 108px))}
+@media(max-width:480px){.phone,dialog.sheet{width:100%}}
+/* Progress towards the next level: one bar per level, the current one fills with stamps. */
+.level-goal{margin-top:20px}
+.level-path{display:flex;gap:5px;margin-bottom:14px}
+.level-path i{flex:1;height:5px;border-radius:5px;overflow:hidden;background:#e4e4df}
+.level-path i::before{content:"";display:block;width:var(--fill,0%);height:100%;border-radius:5px;background:#252623}
+.level-goal .share-row{margin-top:0;align-items:center;justify-content:space-between;gap:14px}
+.level-goal p{margin:0;min-width:0;font-size:13px;line-height:1.4;color:#686a64;overflow-wrap:anywhere}
+.level-goal p strong{display:block;font-size:17px;font-weight:600;letter-spacing:-.035em;color:var(--ink)}
+.level-goal .share-action{flex:none}
+html[data-theme="dark"] .level-path i{background:#393a3e}html[data-theme="dark"] .level-path i::before{background:#f2f2ef}
+html[data-theme="dark"] .level-goal p{color:var(--muted)}
+/* Level-up moment, shown once per new level. */
+dialog.level-up{position:fixed;inset:0;margin:auto;width:min(344px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:0;border-radius:28px;padding:10px 10px 22px;background:#fff;color:#252623;text-align:center;box-shadow:0 20px 70px #20211e40}
+dialog.level-up::backdrop{background:#16181775;backdrop-filter:blur(4px);animation:sheet-fade .3s ease both}
+.level-up .deck-art{height:210px;border-radius:20px;padding:0;align-items:center;justify-content:center;color:#fff}
+.level-up-names{display:grid;width:100%;padding:0 14px;overflow:hidden}
+.level-up-names b{grid-area:1/1;font-size:clamp(30px,13vw,48px);line-height:1.2;font-weight:550;letter-spacing:-.06em;overflow-wrap:anywhere}
+.level-up-names b.long{font-size:clamp(22px,8vw,30px)}
+.level-up-names b:first-child{opacity:0}
+.level-up-no{font-size:13px;font-weight:500}
+.level-up h2{margin:22px 14px 8px;font-size:24px;font-weight:600;letter-spacing:-.045em}
+.level-up p{margin:0 14px 20px;font-size:14px;line-height:1.5;color:#686a64}
+.level-up button{width:calc(100% - 28px);min-height:46px;border:0;border-radius:14px;background:#252623;color:#fff;font-size:14px;font-weight:550}
+.level-up button:hover{background:#3a3b37}
+html[data-theme="dark"] dialog.level-up{background:var(--surface);color:var(--ink)}html[data-theme="dark"] .level-up p{color:var(--muted)}
+html[data-theme="dark"] .level-up button{background:#f2f2ef;color:#222320}
+@media(prefers-reduced-motion:no-preference){
+.level-up[open]{animation:qr-modal-in .3s cubic-bezier(.2,.7,.25,1) both}
+.level-up[open] .level-up-names b:first-child{animation:level-out 1.1s cubic-bezier(.6,0,.8,.4) both}
+.level-up[open] .level-up-names b:last-child{animation:level-in .7s 1s cubic-bezier(.16,1,.3,1) both}
+.level-up[open] .level-up-no{animation:sheet-fade .5s 1.4s both}
+.level-up[open] .deck-art::after{content:"";position:absolute;inset:0;z-index:0;opacity:1;mix-blend-mode:screen;background:linear-gradient(110deg,transparent 35%,#ffffff8c 50%,transparent 65%);transform:translateX(-100%);animation:level-sweep .9s 1.05s ease-out forwards}
+}
+@keyframes level-out{0%,60%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-90%)}}
+@keyframes level-in{from{opacity:0;transform:translateY(90%)}to{opacity:1;transform:translateY(0)}}
+@keyframes level-sweep{to{transform:translateX(100%)}}
+</style></head><body><div class="phone">
+<main class="dashboard">
+<div class="welcome"><div class="greeting-top"><h1>SELAMAT<br>PAGI,<br>QESAR.</h1><button class="account-button" id="account-open" aria-label="Akun saya" aria-haspopup="dialog"><span class="avatar" aria-hidden="true">Q</span></button></div></div>
+<div class="dashboard-grid">
+<section id="card-section" aria-label="Kartu loyalitas">
+
+<div class="preview"><div class="scene" id="scene" tabindex="0" role="group" aria-label="Kartu 3D interaktif. Geser dengan mouse atau jari. Gunakan tombol panah untuk memutar."><div class="rotator" id="rotator"><div class="card-core" aria-hidden="true"><i style="--z:-5px;--edge:#424144"></i><i style="--z:-4px;--edge:#242326"></i><i style="--z:-3px;--edge:#343235"></i><i style="--z:-2px;--edge:#29282b"></i><i style="--z:-1px;--edge:#383639"></i><i style="--z:0px;--edge:#2c2b2d"></i><i style="--z:1px;--edge:#3e3c40"></i><i style="--z:2px;--edge:#2b2a2c"></i><i style="--z:3px;--edge:#38363a"></i><i style="--z:4px;--edge:#29282b"></i><i style="--z:5px;--edge:#454448"></i><b class="wall wall-left"></b><b class="wall wall-right"></b><b class="wall wall-top"></b><b class="wall wall-bottom"></b></div><section class="face front" id="front"><div class="heading"><div class="name" id="front-name">Sore Coffee</div><div class="bio" id="front-bio">Coffee &amp; slow mornings.</div><span id="card-cycle" class="card-cycle"><b>Kenalan</b>Level 1</span></div><div class="canvas"><div class="foil-contours" aria-hidden="true"></div><button type="button" id="show-qr" class="show-qr card-qr-button" aria-label="Tampilkan QR kartu" title="Tampilkan QR kartu" aria-controls="qr-panel" aria-haspopup="dialog" aria-expanded="false"><span class="chip-contacts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></button><div class="card-identity"><span class="id-label">CARD ID</span><span class="id-number" id="card-id" aria-live="polite">----</span></div><div><div class="progress"><span id="earned">2</span><span class="target">/<span id="goal">10</span></span><span class="unit">Stamp</span></div><div class="reward" id="front-reward">Kumpulkan 10 stamp, gratis 1 kopi.</div></div><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDk4IiBoZWlnaHQ9IjQyNiIgdmlld0JveD0iMCAwIDQ5OCA0MjYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xMDIuMTExIDAuMTNDMTAzLjI1MSAwLjEyIDEwNC4zODEgMC4xMiAxMDUuNTUxIDAuMTFDMTA5LjMwMSAwLjA5IDExMy4wNDEgMC4wOSAxMTYuNzkxIDAuMUMxMTkuNDAxIDAuMSAxMjIuMDExIDAuMDkgMTI0LjYyMSAwLjA4QzEzMC4wOTEgMC4wNyAxMzUuNTYxIDAuMDggMTQxLjA0MSAwLjA5QzE0Ny4zNDEgMC4xIDE1My42NDEgMC4wOSAxNTkuOTUxIDAuMDZDMTY2LjAzMSAwLjAzIDE3Mi4xMjEgMC4wMyAxNzguMjExIDAuMDRDMTgwLjc5MSAwLjA0IDE4My4zNzEgMC4wMyAxODUuOTUxIDAuMDJDMTg5LjU2MSAtMy43MjUyOWUtMDkgMTkzLjE3MSAwLjAyIDE5Ni43OTEgMC4wM0MxOTcuODQxIDAuMDIgMTk4LjkwMSAwLjAxIDE5OS45OTEgMEMyMDcuOTYxIDAuMDggMjE0LjcwMSAxLjc0IDIyMS4yNjEgNi4zOUMyMjcuOTYxIDEzLjM2IDIyOS45OTEgMTguODQgMjI5Ljg5MSAyOC40N0MyMjkuNDYxIDMzLjg0IDIyNy44NTEgMzguNzggMjI2LjIxMSA0My44OUMyMjUuNjcxIDQ1LjYzIDIyNS42NzEgNDUuNjMgMjI1LjEzMSA0Ny40MUMyMjMuOTgxIDUxLjEyIDIyMi44MTEgNTQuODMgMjIxLjY0MSA1OC41M0MyMjAuODkxIDYwLjk2IDIyMC4xNDEgNjMuMzkgMjE5LjM5MSA2NS44MkMyMTYuNzMxIDc0LjQ0IDIxNC4wNDEgODMuMDQgMjExLjM1MSA5MS42NUMyMDcuMzAxIDEwNC42MSAyMDMuMjkxIDExNy41NiAxOTkuNjExIDEzMC42MkMxOTcuNzYxIDEzNy4xNiAxOTUuNzYxIDE0My42NCAxOTMuNjQxIDE1MC4xQzE5MC40MTEgMTYwLjA3IDE4Ny4zMzEgMTcwLjA5IDE4NC4zNTEgMTgwLjE0QzE4MC43NjEgMTkyLjI1IDE3Ny4xMDEgMjA0LjM0IDE3My4zOTEgMjE2LjQxQzE3My4wNTEgMjE3LjUyIDE3Mi43MTEgMjE4LjYzIDE3Mi4zNjEgMjE5Ljc4QzE3Mi4wMzEgMjIwLjgzIDE3MS43MTEgMjIxLjg4IDE3MS4zODEgMjIyLjk2QzE3MS4wOTEgMjIzLjg5IDE3MC44MDEgMjI0LjgyIDE3MC41MTEgMjI1Ljc4QzE2OS44OTEgMjI3Ljc2IDE2OS4yMzEgMjI5LjczIDE2OC41NjEgMjMxLjY5QzE2Ni4zMTEgMjM4LjY4IDE2Ni42NDEgMjQ2LjMgMTY5LjcwMSAyNTIuOTdDMTczLjY4MSAyNTkuODYgMTc5LjA1MSAyNjQuMDkgMTg2LjY0MSAyNjYuNTNDMTg5LjUyMSAyNjYuOTQgMTkyLjM0MSAyNjYuOTMgMTk1LjI0MSAyNjYuOTFDMTk2LjA4MSAyNjYuOTEgMTk2LjkzMSAyNjYuOTEgMTk3Ljc5MSAyNjYuOTJDMjAwLjYwMSAyNjYuOTMgMjAzLjQwMSAyNjYuOTEgMjA2LjIwMSAyNjYuOUMyMDguMjIxIDI2Ni45MSAyMTAuMjQxIDI2Ni45MSAyMTIuMjUxIDI2Ni45MUMyMTYuNTkxIDI2Ni45MiAyMjAuOTIxIDI2Ni45MiAyMjUuMjYxIDI2Ni45MUMyMzIuMTIxIDI2Ni45IDIzOC45NzEgMjY2LjkxIDI0NS44MzEgMjY2LjkzQzI2Mi44NzEgMjY2Ljk3IDI3OS45MDEgMjY2Ljk3IDI5Ni45NDEgMjY2Ljk3QzMxMC4xODEgMjY2Ljk3IDMyMy40MjEgMjY2Ljk4IDMzNi42NjEgMjY3LjAxQzM0My40NzEgMjY3LjAzIDM1MC4yOTEgMjY3LjAzIDM1Ny4xMDEgMjY3LjAxQzM2MS4zNTEgMjY3IDM2NS41OTEgMjY3LjAxIDM2OS44MzEgMjY3LjAzQzM3MS44MDEgMjY3LjAzIDM3My43NjEgMjY3LjAzIDM3NS43MjEgMjY3LjAyQzM3OC40MTEgMjY3LjAxIDM4MS4xMDEgMjY3LjAyIDM4My43OTEgMjY3LjA0QzM4NC45NDEgMjY3LjAyIDM4NC45NDEgMjY3LjAyIDM4Ni4xMjEgMjY3LjAxQzM5My4zMzEgMjY3LjEgMzk4LjkyMSAyNjkuNzUgNDA0Ljg5MSAyNzMuNjZDNDEwLjg3MSAyNzkuOTEgNDEzLjEyMSAyODUuODggNDEyLjk0MSAyOTQuNDdDNDEyLjQwMSAzMDAuMDQgNDEwLjcxMSAzMDUuMjIgNDA5LjAyMSAzMTAuNTNDNDA4LjY1MSAzMTEuNzIgNDA4LjI5MSAzMTIuOSA0MDcuOTExIDMxNC4xMkM0MDYuODQxIDMxNy41OSA0MDUuNzQxIDMyMS4wNiA0MDQuNjQxIDMyNC41M0M0MDQuMDgxIDMyNi4zMyA0MDMuNTExIDMyOC4xMiA0MDIuOTUxIDMyOS45MkM0MDIuMjExIDMzMi4yNyA0MDEuNDcxIDMzNC42MiA0MDAuNzIxIDMzNi45N0MzOTkuMTcxIDM0MS44MyAzOTcuNjkxIDM0Ni43IDM5Ni4yNzEgMzUxLjZDMzkxLjU2MSAzNjcuNzQgMzg2LjYwMSAzODMuOCAzODEuMzkxIDM5OS43OEMzODEuMDgxIDQwMC43OCAzODAuNzYxIDQwMS43NyAzODAuNDMxIDQwMi43OUMzNzcuNzAxIDQxMS4wNyAzNzQuNjcxIDQxNy4yIDM2Ni43NjEgNDIxLjU3QzM1Ni41ODEgNDI2LjA4IDM0NS40OTEgNDI1LjA5IDMzNC42MDEgNDI1LjA0QzMzMi4yNTEgNDI1LjA0IDMyOS45MTEgNDI1LjA1IDMyNy41NzEgNDI1LjA1QzMyMS4yMzEgNDI1LjA3IDMxNC45MDEgNDI1LjA1IDMwOC41NjEgNDI1LjA0QzMwMi42MDEgNDI1LjAzIDI5Ni42MzEgNDI1LjAzIDI5MC42NjEgNDI1LjAzQzI3OC44NDEgNDI1LjA0IDI2Ny4wMjEgNDI1LjAzIDI1NS4xOTEgNDI1QzI0My43NDEgNDI0Ljk4IDIzMi4yODEgNDI0Ljk3IDIyMC44MzEgNDI0Ljk4QzIwOC4zMzEgNDI0Ljk5IDE5NS44NDEgNDI0Ljk5IDE4My4zNDEgNDI0Ljk4QzE3Ni43MzEgNDI0Ljk3IDE3MC4xMzEgNDI0Ljk3IDE2My41MjEgNDI0Ljk3QzE1Ny4zMTEgNDI0Ljk4IDE1MS4xMDEgNDI0Ljk3IDE0NC44OTEgNDI0Ljk1QzE0Mi42MTEgNDI0Ljk0IDE0MC4zNDEgNDI0Ljk0IDEzOC4wNjEgNDI0Ljk1QzEzNC45NTEgNDI0Ljk1IDEzMS44NDEgNDI0Ljk0IDEyOC43MjEgNDI0LjkyQzEyNy4zODEgNDI0LjkzIDEyNy4zODEgNDI0LjkzIDEyNi4wMTEgNDI0Ljk0QzExNi4xNTEgNDI0Ljg0IDEwNy4xMTEgNDIxLjcxIDk5Ljg3MDcgNDE0Ljg1Qzk1LjY3MDcgNDEwLjI4IDkyLjMyMDcgNDA1LjE5IDg4LjkzMDcgMzk5Ljk5Qzg2LjMzMDcgMzk2LjAyIDgzLjU4MDcgMzkyLjE1IDgwLjgzMDcgMzg4LjI4Qzc2LjM1MDcgMzgxLjk3IDcxLjkzMDcgMzc1LjYzIDY3LjU2MDcgMzY5LjI0QzYzLjk2MDcgMzYzLjk4IDYwLjMwMDcgMzU4Ljc1IDU2LjY0MDcgMzUzLjUzQzU1LjU2MDcgMzUxLjk4IDU0LjQ3MDcgMzUwLjQ0IDUzLjM5MDcgMzQ4Ljg5QzUyLjg1MDcgMzQ4LjEyIDUyLjMxMDcgMzQ3LjM1IDUxLjc2MDcgMzQ2LjU2QzUwLjU5MDcgMzQ0Ljg5IDQ5LjQyMDcgMzQzLjIyIDQ4LjI2MDcgMzQxLjU1QzQ1LjIzMDcgMzM3LjI0IDQyLjIxMDcgMzMyLjkyIDM5LjE4MDcgMzI4LjZDMzQuMzAwNyAzMjEuNjMgMjkuNDEwNyAzMTQuNjUgMjQuNTYwNyAzMDcuNjZDMjMuODcwNyAzMDYuNjYgMjMuMTgwNyAzMDUuNjcgMjIuNDcwNyAzMDQuNjVDMjEuMTAwNyAzMDIuNjcgMTkuNzIwNyAzMDAuNyAxOC4zNTA3IDI5OC43MkMxNS40MzA3IDI5NC41MSAxMi41MDA3IDI5MC4zMSA5LjQ4MDcxIDI4Ni4xOEM5LjAxMDcxIDI4NS41NCA4LjU1MDcgMjg0LjkgOC4wNzA3IDI4NC4yNUM2Ljg3MDcgMjgyLjYyIDUuNjcwNyAyODEgNC40NjA3IDI3OS4zN0MtMC44NjkyOTggMjcxLjA1IC0wLjcwOTI5NSAyNjEuMDEgMS4yNjA3IDI1MS41OUM0LjA2MDcgMjQwLjI2IDcuNjcwNyAyMjkuMTQgMTEuNDcwNyAyMTguMUMxMi43OTA3IDIxNC4wOSAxMy45MjA3IDIxMC4wNSAxNS4wMjA3IDIwNS45N0MxNi44ODA3IDE5OS4xIDE4Ljk1MDcgMTkyLjMxIDIxLjE0MDcgMTg1LjUzQzIzLjI2MDcgMTc4Ljk4IDI1LjI4MDcgMTcyLjQzIDI3LjA4MDcgMTY1Ljc4QzI5LjM1MDcgMTU3LjM5IDMxLjkxMDcgMTQ5LjA5IDM0LjQ5MDcgMTQwLjc4QzM2Ljk4MDcgMTMyLjc0IDM5LjM5MDcgMTI0LjY3IDQxLjc3MDcgMTE2LjZDNDQuMDQwNyAxMDguODYgNDYuMzcwNyAxMDEuMTUgNDguODMwNyA5My40N0M1MC43MTA3IDg3LjYxIDUyLjQ2MDcgODEuNzMgNTQuMDgwNyA3NS43OEM1Ni40NjA3IDY3LjA0IDU5LjA4MDcgNTguMzggNjEuNzUwNyA0OS43MkM2My4xMDA3IDQ1LjM0IDY0LjQwMDcgNDAuOTYgNjUuNjkwNyAzNi41N0M2Ni4wNDA3IDM1LjQxIDY2LjM4MDcgMzQuMjUgNjYuNzQwNyAzMy4wNUM2Ny40MTA3IDMwLjgxIDY4LjA3MDcgMjguNTYgNjguNzEwNyAyNi4zMUM3MC45OTA3IDE4LjczIDczLjc0MDcgMTEuNDEgODAuMDIwNyA2LjIyQzgwLjU0MDcgNS43NyA4MS4wNjA3IDUuMzIgODEuNjAwNyA0Ljg2Qzg4LjQyMDcgMC40MyA5NC4xNDA3IDAuMSAxMDIuMTExIDAuMTNaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzQ2LjAxNiAwLjM4Njg1NUMzNDcuMTM2IDAuMzc2ODU1IDM0OC4yNDYgMC4zNzY4NTUgMzQ5LjM5NiAwLjM2Njg1NUMzNTAuNjI2IDAuMzY2ODU1IDM1MS44NDYgMC4zNTY4NTUgMzUzLjEwNiAwLjM1Njg1NUMzNTUuMDQ2IDAuMzQ2ODU1IDM1NS4wNDYgMC4zNDY4NTUgMzU3LjAxNiAwLjMzNjg1NUMzNjEuMjk2IDAuMzE2ODU1IDM2NS41NzYgMC4zMDY4NTUgMzY5Ljg1NiAwLjI5Njg1NUMzNzEuMzM2IDAuMjg2ODU1IDM3Mi44MTYgMC4yODY4NTUgMzc0LjI4NiAwLjI4Njg1NUMzODEuMjM2IDAuMjY2ODU1IDM4OC4xNzYgMC4yNDY4NTUgMzk1LjExNiAwLjIzNjg1NUM0MDMuMTE2IDAuMjM2ODU1IDQxMS4xMTYgMC4yMDY4NTUgNDE5LjEwNiAwLjE2Njg1NUM0MjUuMjk2IDAuMTM2ODU1IDQzMS40ODYgMC4xMTY4NTUgNDM3LjY3NiAwLjExNjg1NUM0NDEuMzY2IDAuMTE2ODU1IDQ0NS4wNjYgMC4xMDY4NTUgNDQ4Ljc1NiAwLjA3Njg1NTVDNDUyLjg4NiAwLjA1Njg1NTUgNDU3LjAxNiAwLjA1Njg1NTUgNDYxLjEzNiAwLjA2Njg1NTVDNDYyLjM0NiAwLjA0Njg1NTUgNDYzLjU1NiAwLjAzNjg1NTUgNDY0LjgwNiAwLjAyNjg1NTVDNDczLjU0NiAwLjA3Njg1NTUgNDgxLjkzNiAxLjQzNjg2IDQ4OS4wNzYgNi44NDY4NkM0OTUuMjM2IDEzLjI5NjkgNDk3LjEzNiAxOS45MjY5IDQ5Ny4wNTYgMjguNjk2OUM0OTYuMTM2IDM3LjIzNjkgNDkzLjExNiA0NS4zODY5IDQ5MC41MTYgNTMuNTM2OUM0ODkuOTM2IDU1LjM3NjkgNDg5LjM2NiA1Ny4yMjY5IDQ4OC43ODYgNTkuMDc2OUM0ODcuNjM2IDYyLjc3NjkgNDg2LjQ4NiA2Ni40NzY5IDQ4NS4zMTYgNzAuMTY2OUM0ODIuOTg2IDc3LjYwNjkgNDgwLjc2NiA4NS4wNzY5IDQ3OC41MzYgOTIuNTM2OUM0NzYuNzA2IDk4LjY2NjkgNDc0Ljg1NiAxMDQuNzk3IDQ3My4wMDYgMTEwLjkxN0M0NzIuNTk2IDExMi4yODcgNDcyLjE3NiAxMTMuNjU3IDQ3MS43NjYgMTE1LjAzN0M0NzAuNzA2IDExOC41MjcgNDY5LjY1NiAxMjIuMDI3IDQ2OC41OTYgMTI1LjUyN0M0NjYuODk2IDEzMS4xNzcgNDY1LjE4NiAxMzYuODI3IDQ2My40ODYgMTQyLjQ3N0M0NjIuODk2IDE0NC40MTcgNDYyLjMxNiAxNDYuMzY3IDQ2MS43MjYgMTQ4LjMwN0M0NjEuMzY2IDE0OS41MDcgNDYxLjAwNiAxNTAuNjk3IDQ2MC42MzYgMTUxLjkzN0M0NjAuMjk2IDE1My4wNTcgNDU5Ljk0NiAxNTQuMTg3IDQ1OS41OTYgMTU1LjM0N0M0NTguOTg2IDE1Ny4zOTcgNDU4LjM3NiAxNTkuNDU3IDQ1Ny43NzYgMTYxLjUxN0M0NTcuMzg2IDE2Mi44NDcgNDU3LjM4NiAxNjIuODQ3IDQ1Ni45ODYgMTY0LjIwN0M0NTYuNzY2IDE2NC45NzcgNDU2LjU0NiAxNjUuNzM3IDQ1Ni4zMTYgMTY2LjUyN0M0NTMuOTE2IDE3My42NTcgNDQ4LjIzNiAxNzguNTI3IDQ0MS44NDYgMTgyLjA5N0M0MzYuMjM2IDE4NC40MzcgNDMwLjIyNiAxODMuOTY3IDQyNC4yNDYgMTgzLjk1N0M0MjIuODk2IDE4My45NTcgNDIxLjUzNiAxODMuOTY3IDQyMC4xODYgMTgzLjk3N0M0MTYuNTE2IDE4My45OTcgNDEyLjg1NiAxODQuMDA3IDQwOS4xOTYgMTg0LjAwN0M0MDYuMTI2IDE4NC4wMDcgNDAzLjA1NiAxODQuMDA3IDM5OS45OTYgMTg0LjAxN0MzOTIuNzU2IDE4NC4wMzcgMzg1LjUxNiAxODQuMDM3IDM3OC4yNzYgMTg0LjAzN0MzNzAuODI2IDE4NC4wMjcgMzYzLjM3NiAxODQuMDQ3IDM1NS45MjYgMTg0LjA4N0MzNDkuNTE2IDE4NC4xMTcgMzQzLjEwNiAxODQuMTI3IDMzNi42OTYgMTg0LjEyN0MzMzIuODc2IDE4NC4xMjcgMzI5LjA0NiAxODQuMTI3IDMyNS4yMjYgMTg0LjE1N0MzMjEuNjI2IDE4NC4xNzcgMzE4LjAzNiAxODQuMTc3IDMxNC40MzYgMTg0LjE1N0MzMTIuNDk2IDE4NC4xNDcgMzEwLjU2NiAxODQuMTY3IDMwOC42MjYgMTg0LjE4N0MyOTkuNzg2IDE4NC4xMDcgMjkyLjc5NiAxODIuNDE3IDI4Ni4yMDYgMTc2LjI1N0MyODUuNjg2IDE3NS41MTcgMjg1LjE3NiAxNzQuNzg3IDI4NC42NDYgMTc0LjAzN0MyODQuMTA2IDE3My4yOTcgMjgzLjU2NiAxNzIuNTY3IDI4My4wMTYgMTcxLjgxN0MyNzguNTQ2IDE2NC4zOTcgMjc4LjYxNiAxNTYuNTY3IDI4MC4zMTYgMTQ4LjIwN0MyODEuMjM2IDE0NC44NDcgMjgyLjI1NiAxNDEuNTM3IDI4My4zMjYgMTM4LjIxN0MyODMuODc2IDEzNi40NDcgMjgzLjg3NiAxMzYuNDQ3IDI4NC40NDYgMTM0LjYzN0MyODUuNDk2IDEzMS4yNjcgMjg2LjU2NiAxMjcuODk3IDI4Ny42NDYgMTI0LjUzN0MyODguMTI2IDEyMi45OTcgMjg4LjU5NiAxMjEuNDY3IDI4OS4wNzYgMTE5LjkzN0MyODkuODU2IDExNy40MDcgMjkwLjY0NiAxMTQuODg3IDI5MS40NDYgMTEyLjM3N0MyOTIuODI2IDEwNy45ODcgMjk0LjEzNiAxMDMuNTY3IDI5NS40NTYgOTkuMTU2OUMyOTcuODI2IDkxLjIwNjkgMzAwLjI1NiA4My4yNzY5IDMwMi43MDYgNzUuMzQ2OUMzMDUuMTY2IDY3LjM3NjkgMzA3LjU4NiA1OS4zOTY5IDMwOS45MTYgNTEuMzg2OUMzMTEuNDk2IDQ1Ljk5NjkgMzEzLjEzNiA0MC42MzY5IDMxNC44MzYgMzUuMjg2OUMzMTUuODI2IDMyLjE3NjkgMzE2Ljc3NiAyOS4wNjY5IDMxNy42NjYgMjUuOTI2OUMzMjAuMTQ2IDE3LjMwNjkgMzIyLjc4NiA5LjU4Njg2IDMzMC42NDYgNC41MzY4NkMzMzUuOTE2IDIuMDc2ODYgMzQwLjE5NiAwLjQxNjg1NSAzNDYuMDE2IDAuMzg2ODU1WiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg==" alt="Loyalin"></div></div></section><section class="face back" id="back" aria-hidden="true"><div class="heading"><div class="name" id="back-name">Sore Coffee</div><span class="back-progress" id="back-progress">2/10 Stamp</span></div><div class="canvas"><div class="stamps" id="stamps" aria-label="2 dari 10 stempel"></div><div class="reward-overlay" id="reward-overlay" hidden aria-hidden="true"><div class="reward-seal">✦</div><div class="reward-over-title">Reward unlocked</div><div class="reward-over-detail" id="reward-over-detail"></div></div></div></section></div><div class="reward-sparks" id="reward-sparks" aria-hidden="true" hidden><i style="--sx:100.0%;--sy:50.0%;--spin:-200deg;--spark-delay:0ms;--spark-color:#f0c670"></i><i style="--sx:104.2%;--sy:68.9%;--spin:-100deg;--spark-delay:25ms;--spark-color:#fff0bb"></i><i style="--sx:101.8%;--sy:90.6%;--spin:0deg;--spark-delay:50ms;--spark-color:#cda15a"></i><i style="--sx:79.4%;--sy:92.9%;--spin:100deg;--spark-delay:75ms;--spark-color:#fffaf0"></i><i style="--sx:67.6%;--sy:108.0%;--spin:200deg;--spark-delay:100ms;--spark-color:#f0c670"></i><i style="--sx:50.0%;--sy:119.0%;--spin:-200deg;--spark-delay:0ms;--spark-color:#fff0bb"></i><i style="--sx:34.5%;--sy:100.4%;--spin:-100deg;--spark-delay:25ms;--spark-color:#cda15a"></i><i style="--sx:16.5%;--sy:99.4%;--spin:0deg;--spark-delay:50ms;--spark-color:#fffaf0"></i><i style="--sx:-1.8%;--sy:90.6%;--spin:100deg;--spark-delay:75ms;--spark-color:#f0c670"></i><i style="--sx:2.4%;--sy:66.4%;--spin:200deg;--spark-delay:100ms;--spark-color:#fff0bb"></i><i style="--sx:-7.0%;--sy:50.0%;--spin:-200deg;--spark-delay:0ms;--spark-color:#cda15a"></i><i style="--sx:-10.9%;--sy:28.7%;--spin:-100deg;--spark-delay:25ms;--spark-color:#fffaf0"></i><i style="--sx:9.5%;--sy:18.8%;--spin:0deg;--spark-delay:50ms;--spark-color:#f0c670"></i><i style="--sx:16.5%;--sy:0.6%;--spin:100deg;--spark-delay:75ms;--spark-color:#fff0bb"></i><i style="--sx:30.2%;--sy:-15.6%;--spin:200deg;--spark-delay:100ms;--spark-color:#cda15a"></i><i style="--sx:50.0%;--sy:-3.0%;--spin:-200deg;--spark-delay:0ms;--spark-color:#fffaf0"></i><i style="--sx:67.6%;--sy:-8.0%;--spin:-100deg;--spark-delay:25ms;--spark-color:#f0c670"></i><i style="--sx:87.6%;--sy:-5.8%;--spin:0deg;--spark-delay:50ms;--spark-color:#fff0bb"></i><i style="--sx:90.5%;--sy:18.8%;--spin:100deg;--spark-delay:75ms;--spark-color:#cda15a"></i><i style="--sx:104.2%;--sy:31.1%;--spin:200deg;--spark-delay:100ms;--spark-color:#fffaf0"></i></div></div></div>
+<div class="level-goal"><div class="level-path" id="level-path" aria-hidden="true"></div><div class="share-row"><p id="level-goal-text"></p><button class="share-action" id="share-active" type="button"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg><span>Bagikan</span></button></div></div></section>
+<section class="card-history" id="card-history" aria-labelledby="history-heading">
+<div class="history-heading"><h2 id="history-heading">Riwayat kartu</h2></div>
+<div id="history-list" class="history-list"></div>
+</section></div>
+<footer class="footer">Powered by <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDk4IiBoZWlnaHQ9IjQyNiIgdmlld0JveD0iMCAwIDQ5OCA0MjYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xMDIuMTExIDAuMTNDMTAzLjI1MSAwLjEyIDEwNC4zODEgMC4xMiAxMDUuNTUxIDAuMTFDMTA5LjMwMSAwLjA5IDExMy4wNDEgMC4wOSAxMTYuNzkxIDAuMUMxMTkuNDAxIDAuMSAxMjIuMDExIDAuMDkgMTI0LjYyMSAwLjA4QzEzMC4wOTEgMC4wNyAxMzUuNTYxIDAuMDggMTQxLjA0MSAwLjA5QzE0Ny4zNDEgMC4xIDE1My42NDEgMC4wOSAxNTkuOTUxIDAuMDZDMTY2LjAzMSAwLjAzIDE3Mi4xMjEgMC4wMyAxNzguMjExIDAuMDRDMTgwLjc5MSAwLjA0IDE4My4zNzEgMC4wMyAxODUuOTUxIDAuMDJDMTg5LjU2MSAtMy43MjUyOWUtMDkgMTkzLjE3MSAwLjAyIDE5Ni43OTEgMC4wM0MxOTcuODQxIDAuMDIgMTk4LjkwMSAwLjAxIDE5OS45OTEgMEMyMDcuOTYxIDAuMDggMjE0LjcwMSAxLjc0IDIyMS4yNjEgNi4zOUMyMjcuOTYxIDEzLjM2IDIyOS45OTEgMTguODQgMjI5Ljg5MSAyOC40N0MyMjkuNDYxIDMzLjg0IDIyNy44NTEgMzguNzggMjI2LjIxMSA0My44OUMyMjUuNjcxIDQ1LjYzIDIyNS42NzEgNDUuNjMgMjI1LjEzMSA0Ny40MUMyMjMuOTgxIDUxLjEyIDIyMi44MTEgNTQuODMgMjIxLjY0MSA1OC41M0MyMjAuODkxIDYwLjk2IDIyMC4xNDEgNjMuMzkgMjE5LjM5MSA2NS44MkMyMTYuNzMxIDc0LjQ0IDIxNC4wNDEgODMuMDQgMjExLjM1MSA5MS42NUMyMDcuMzAxIDEwNC42MSAyMDMuMjkxIDExNy41NiAxOTkuNjExIDEzMC42MkMxOTcuNzYxIDEzNy4xNiAxOTUuNzYxIDE0My42NCAxOTMuNjQxIDE1MC4xQzE5MC40MTEgMTYwLjA3IDE4Ny4zMzEgMTcwLjA5IDE4NC4zNTEgMTgwLjE0QzE4MC43NjEgMTkyLjI1IDE3Ny4xMDEgMjA0LjM0IDE3My4zOTEgMjE2LjQxQzE3My4wNTEgMjE3LjUyIDE3Mi43MTEgMjE4LjYzIDE3Mi4zNjEgMjE5Ljc4QzE3Mi4wMzEgMjIwLjgzIDE3MS43MTEgMjIxLjg4IDE3MS4zODEgMjIyLjk2QzE3MS4wOTEgMjIzLjg5IDE3MC44MDEgMjI0LjgyIDE3MC41MTEgMjI1Ljc4QzE2OS44OTEgMjI3Ljc2IDE2OS4yMzEgMjI5LjczIDE2OC41NjEgMjMxLjY5QzE2Ni4zMTEgMjM4LjY4IDE2Ni42NDEgMjQ2LjMgMTY5LjcwMSAyNTIuOTdDMTczLjY4MSAyNTkuODYgMTc5LjA1MSAyNjQuMDkgMTg2LjY0MSAyNjYuNTNDMTg5LjUyMSAyNjYuOTQgMTkyLjM0MSAyNjYuOTMgMTk1LjI0MSAyNjYuOTFDMTk2LjA4MSAyNjYuOTEgMTk2LjkzMSAyNjYuOTEgMTk3Ljc5MSAyNjYuOTJDMjAwLjYwMSAyNjYuOTMgMjAzLjQwMSAyNjYuOTEgMjA2LjIwMSAyNjYuOUMyMDguMjIxIDI2Ni45MSAyMTAuMjQxIDI2Ni45MSAyMTIuMjUxIDI2Ni45MUMyMTYuNTkxIDI2Ni45MiAyMjAuOTIxIDI2Ni45MiAyMjUuMjYxIDI2Ni45MUMyMzIuMTIxIDI2Ni45IDIzOC45NzEgMjY2LjkxIDI0NS44MzEgMjY2LjkzQzI2Mi44NzEgMjY2Ljk3IDI3OS45MDEgMjY2Ljk3IDI5Ni45NDEgMjY2Ljk3QzMxMC4xODEgMjY2Ljk3IDMyMy40MjEgMjY2Ljk4IDMzNi42NjEgMjY3LjAxQzM0My40NzEgMjY3LjAzIDM1MC4yOTEgMjY3LjAzIDM1Ny4xMDEgMjY3LjAxQzM2MS4zNTEgMjY3IDM2NS41OTEgMjY3LjAxIDM2OS44MzEgMjY3LjAzQzM3MS44MDEgMjY3LjAzIDM3My43NjEgMjY3LjAzIDM3NS43MjEgMjY3LjAyQzM3OC40MTEgMjY3LjAxIDM4MS4xMDEgMjY3LjAyIDM4My43OTEgMjY3LjA0QzM4NC45NDEgMjY3LjAyIDM4NC45NDEgMjY3LjAyIDM4Ni4xMjEgMjY3LjAxQzM5My4zMzEgMjY3LjEgMzk4LjkyMSAyNjkuNzUgNDA0Ljg5MSAyNzMuNjZDNDEwLjg3MSAyNzkuOTEgNDEzLjEyMSAyODUuODggNDEyLjk0MSAyOTQuNDdDNDEyLjQwMSAzMDAuMDQgNDEwLjcxMSAzMDUuMjIgNDA5LjAyMSAzMTAuNTNDNDA4LjY1MSAzMTEuNzIgNDA4LjI5MSAzMTIuOSA0MDcuOTExIDMxNC4xMkM0MDYuODQxIDMxNy41OSA0MDUuNzQxIDMyMS4wNiA0MDQuNjQxIDMyNC41M0M0MDQuMDgxIDMyNi4zMyA0MDMuNTExIDMyOC4xMiA0MDIuOTUxIDMyOS45MkM0MDIuMjExIDMzMi4yNyA0MDEuNDcxIDMzNC42MiA0MDAuNzIxIDMzNi45N0MzOTkuMTcxIDM0MS44MyAzOTcuNjkxIDM0Ni43IDM5Ni4yNzEgMzUxLjZDMzkxLjU2MSAzNjcuNzQgMzg2LjYwMSAzODMuOCAzODEuMzkxIDM5OS43OEMzODEuMDgxIDQwMC43OCAzODAuNzYxIDQwMS43NyAzODAuNDMxIDQwMi43OUMzNzcuNzAxIDQxMS4wNyAzNzQuNjcxIDQxNy4yIDM2Ni43NjEgNDIxLjU3QzM1Ni41ODEgNDI2LjA4IDM0NS40OTEgNDI1LjA5IDMzNC42MDEgNDI1LjA0QzMzMi4yNTEgNDI1LjA0IDMyOS45MTEgNDI1LjA1IDMyNy41NzEgNDI1LjA1QzMyMS4yMzEgNDI1LjA3IDMxNC45MDEgNDI1LjA1IDMwOC41NjEgNDI1LjA0QzMwMi42MDEgNDI1LjAzIDI5Ni42MzEgNDI1LjAzIDI5MC42NjEgNDI1LjAzQzI3OC44NDEgNDI1LjA0IDI2Ny4wMjEgNDI1LjAzIDI1NS4xOTEgNDI1QzI0My43NDEgNDI0Ljk4IDIzMi4yODEgNDI0Ljk3IDIyMC44MzEgNDI0Ljk4QzIwOC4zMzEgNDI0Ljk5IDE5NS44NDEgNDI0Ljk5IDE4My4zNDEgNDI0Ljk4QzE3Ni43MzEgNDI0Ljk3IDE3MC4xMzEgNDI0Ljk3IDE2My41MjEgNDI0Ljk3QzE1Ny4zMTEgNDI0Ljk4IDE1MS4xMDEgNDI0Ljk3IDE0NC44OTEgNDI0Ljk1QzE0Mi42MTEgNDI0Ljk0IDE0MC4zNDEgNDI0Ljk0IDEzOC4wNjEgNDI0Ljk1QzEzNC45NTEgNDI0Ljk1IDEzMS44NDEgNDI0Ljk0IDEyOC43MjEgNDI0LjkyQzEyNy4zODEgNDI0LjkzIDEyNy4zODEgNDI0LjkzIDEyNi4wMTEgNDI0Ljk0QzExNi4xNTEgNDI0Ljg0IDEwNy4xMTEgNDIxLjcxIDk5Ljg3MDcgNDE0Ljg1Qzk1LjY3MDcgNDEwLjI4IDkyLjMyMDcgNDA1LjE5IDg4LjkzMDcgMzk5Ljk5Qzg2LjMzMDcgMzk2LjAyIDgzLjU4MDcgMzkyLjE1IDgwLjgzMDcgMzg4LjI4Qzc2LjM1MDcgMzgxLjk3IDcxLjkzMDcgMzc1LjYzIDY3LjU2MDcgMzY5LjI0QzYzLjk2MDcgMzYzLjk4IDYwLjMwMDcgMzU4Ljc1IDU2LjY0MDcgMzUzLjUzQzU1LjU2MDcgMzUxLjk4IDU0LjQ3MDcgMzUwLjQ0IDUzLjM5MDcgMzQ4Ljg5QzUyLjg1MDcgMzQ4LjEyIDUyLjMxMDcgMzQ3LjM1IDUxLjc2MDcgMzQ2LjU2QzUwLjU5MDcgMzQ0Ljg5IDQ5LjQyMDcgMzQzLjIyIDQ4LjI2MDcgMzQxLjU1QzQ1LjIzMDcgMzM3LjI0IDQyLjIxMDcgMzMyLjkyIDM5LjE4MDcgMzI4LjZDMzQuMzAwNyAzMjEuNjMgMjkuNDEwNyAzMTQuNjUgMjQuNTYwNyAzMDcuNjZDMjMuODcwNyAzMDYuNjYgMjMuMTgwNyAzMDUuNjcgMjIuNDcwNyAzMDQuNjVDMjEuMTAwNyAzMDIuNjcgMTkuNzIwNyAzMDAuNyAxOC4zNTA3IDI5OC43MkMxNS40MzA3IDI5NC41MSAxMi41MDA3IDI5MC4zMSA5LjQ4MDcxIDI4Ni4xOEM5LjAxMDcxIDI4NS41NCA4LjU1MDcgMjg0LjkgOC4wNzA3IDI4NC4yNUM2Ljg3MDcgMjgyLjYyIDUuNjcwNyAyODEgNC40NjA3IDI3OS4zN0MtMC44NjkyOTggMjcxLjA1IC0wLjcwOTI5NSAyNjEuMDEgMS4yNjA3IDI1MS41OUM0LjA2MDcgMjQwLjI2IDcuNjcwNyAyMjkuMTQgMTEuNDcwNyAyMTguMUMxMi43OTA3IDIxNC4wOSAxMy45MjA3IDIxMC4wNSAxNS4wMjA3IDIwNS45N0MxNi44ODA3IDE5OS4xIDE4Ljk1MDcgMTkyLjMxIDIxLjE0MDcgMTg1LjUzQzIzLjI2MDcgMTc4Ljk4IDI1LjI4MDcgMTcyLjQzIDI3LjA4MDcgMTY1Ljc4QzI5LjM1MDcgMTU3LjM5IDMxLjkxMDcgMTQ5LjA5IDM0LjQ5MDcgMTQwLjc4QzM2Ljk4MDcgMTMyLjc0IDM5LjM5MDcgMTI0LjY3IDQxLjc3MDcgMTE2LjZDNDQuMDQwNyAxMDguODYgNDYuMzcwNyAxMDEuMTUgNDguODMwNyA5My40N0M1MC43MTA3IDg3LjYxIDUyLjQ2MDcgODEuNzMgNTQuMDgwNyA3NS43OEM1Ni40NjA3IDY3LjA0IDU5LjA4MDcgNTguMzggNjEuNzUwNyA0OS43MkM2My4xMDA3IDQ1LjM0IDY0LjQwMDcgNDAuOTYgNjUuNjkwNyAzNi41N0M2Ni4wNDA3IDM1LjQxIDY2LjM4MDcgMzQuMjUgNjYuNzQwNyAzMy4wNUM2Ny40MTA3IDMwLjgxIDY4LjA3MDcgMjguNTYgNjguNzEwNyAyNi4zMUM3MC45OTA3IDE4LjczIDczLjc0MDcgMTEuNDEgODAuMDIwNyA2LjIyQzgwLjU0MDcgNS43NyA4MS4wNjA3IDUuMzIgODEuNjAwNyA0Ljg2Qzg4LjQyMDcgMC40MyA5NC4xNDA3IDAuMSAxMDIuMTExIDAuMTNaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzQ2LjAxNiAwLjM4Njg1NUMzNDcuMTM2IDAuMzc2ODU1IDM0OC4yNDYgMC4zNzY4NTUgMzQ5LjM5NiAwLjM2Njg1NUMzNTAuNjI2IDAuMzY2ODU1IDM1MS44NDYgMC4zNTY4NTUgMzUzLjEwNiAwLjM1Njg1NUMzNTUuMDQ2IDAuMzQ2ODU1IDM1NS4wNDYgMC4zNDY4NTUgMzU3LjAxNiAwLjMzNjg1NUMzNjEuMjk2IDAuMzE2ODU1IDM2NS41NzYgMC4zMDY4NTUgMzY5Ljg1NiAwLjI5Njg1NUMzNzEuMzM2IDAuMjg2ODU1IDM3Mi44MTYgMC4yODY4NTUgMzc0LjI4NiAwLjI4Njg1NUMzODEuMjM2IDAuMjY2ODU1IDM4OC4xNzYgMC4yNDY4NTUgMzk1LjExNiAwLjIzNjg1NUM0MDMuMTE2IDAuMjM2ODU1IDQxMS4xMTYgMC4yMDY4NTUgNDE5LjEwNiAwLjE2Njg1NUM0MjUuMjk2IDAuMTM2ODU1IDQzMS40ODYgMC4xMTY4NTUgNDM3LjY3NiAwLjExNjg1NUM0NDEuMzY2IDAuMTE2ODU1IDQ0NS4wNjYgMC4xMDY4NTUgNDQ4Ljc1NiAwLjA3Njg1NTVDNDUyLjg4NiAwLjA1Njg1NTUgNDU3LjAxNiAwLjA1Njg1NTUgNDYxLjEzNiAwLjA2Njg1NTVDNDYyLjM0NiAwLjA0Njg1NTUgNDYzLjU1NiAwLjAzNjg1NTUgNDY0LjgwNiAwLjAyNjg1NTVDNDczLjU0NiAwLjA3Njg1NTUgNDgxLjkzNiAxLjQzNjg2IDQ4OS4wNzYgNi44NDY4NkM0OTUuMjM2IDEzLjI5NjkgNDk3LjEzNiAxOS45MjY5IDQ5Ny4wNTYgMjguNjk2OUM0OTYuMTM2IDM3LjIzNjkgNDkzLjExNiA0NS4zODY5IDQ5MC41MTYgNTMuNTM2OUM0ODkuOTM2IDU1LjM3NjkgNDg5LjM2NiA1Ny4yMjY5IDQ4OC43ODYgNTkuMDc2OUM0ODcuNjM2IDYyLjc3NjkgNDg2LjQ4NiA2Ni40NzY5IDQ4NS4zMTYgNzAuMTY2OUM0ODIuOTg2IDc3LjYwNjkgNDgwLjc2NiA4NS4wNzY5IDQ3OC41MzYgOTIuNTM2OUM0NzYuNzA2IDk4LjY2NjkgNDc0Ljg1NiAxMDQuNzk3IDQ3My4wMDYgMTEwLjkxN0M0NzIuNTk2IDExMi4yODcgNDcyLjE3NiAxMTMuNjU3IDQ3MS43NjYgMTE1LjAzN0M0NzAuNzA2IDExOC41MjcgNDY5LjY1NiAxMjIuMDI3IDQ2OC41OTYgMTI1LjUyN0M0NjYuODk2IDEzMS4xNzcgNDY1LjE4NiAxMzYuODI3IDQ2My40ODYgMTQyLjQ3N0M0NjIuODk2IDE0NC40MTcgNDYyLjMxNiAxNDYuMzY3IDQ2MS43MjYgMTQ4LjMwN0M0NjEuMzY2IDE0OS41MDcgNDYxLjAwNiAxNTAuNjk3IDQ2MC42MzYgMTUxLjkzN0M0NjAuMjk2IDE1My4wNTcgNDU5Ljk0NiAxNTQuMTg3IDQ1OS41OTYgMTU1LjM0N0M0NTguOTg2IDE1Ny4zOTcgNDU4LjM3NiAxNTkuNDU3IDQ1Ny43NzYgMTYxLjUxN0M0NTcuMzg2IDE2Mi44NDcgNDU3LjM4NiAxNjIuODQ3IDQ1Ni45ODYgMTY0LjIwN0M0NTYuNzY2IDE2NC45NzcgNDU2LjU0NiAxNjUuNzM3IDQ1Ni4zMTYgMTY2LjUyN0M0NTMuOTE2IDE3My42NTcgNDQ4LjIzNiAxNzguNTI3IDQ0MS44NDYgMTgyLjA5N0M0MzYuMjM2IDE4NC40MzcgNDMwLjIyNiAxODMuOTY3IDQyNC4yNDYgMTgzLjk1N0M0MjIuODk2IDE4My45NTcgNDIxLjUzNiAxODMuOTY3IDQyMC4xODYgMTgzLjk3N0M0MTYuNTE2IDE4My45OTcgNDEyLjg1NiAxODQuMDA3IDQwOS4xOTYgMTg0LjAwN0M0MDYuMTI2IDE4NC4wMDcgNDAzLjA1NiAxODQuMDA3IDM5OS45OTYgMTg0LjAxN0MzOTIuNzU2IDE4NC4wMzcgMzg1LjUxNiAxODQuMDM3IDM3OC4yNzYgMTg0LjAzN0MzNzAuODI2IDE4NC4wMjcgMzYzLjM3NiAxODQuMDQ3IDM1NS45MjYgMTg0LjA4N0MzNDkuNTE2IDE4NC4xMTcgMzQzLjEwNiAxODQuMTI3IDMzNi42OTYgMTg0LjEyN0MzMzIuODc2IDE4NC4xMjcgMzI5LjA0NiAxODQuMTI3IDMyNS4yMjYgMTg0LjE1N0MzMjEuNjI2IDE4NC4xNzcgMzE4LjAzNiAxODQuMTc3IDMxNC40MzYgMTg0LjE1N0MzMTIuNDk2IDE4NC4xNDcgMzEwLjU2NiAxODQuMTY3IDMwOC42MjYgMTg0LjE4N0MyOTkuNzg2IDE4NC4xMDcgMjkyLjc5NiAxODIuNDE3IDI4Ni4yMDYgMTc2LjI1N0MyODUuNjg2IDE3NS41MTcgMjg1LjE3NiAxNzQuNzg3IDI4NC42NDYgMTc0LjAzN0MyODQuMTA2IDE3My4yOTcgMjgzLjU2NiAxNzIuNTY3IDI4My4wMTYgMTcxLjgxN0MyNzguNTQ2IDE2NC4zOTcgMjc4LjYxNiAxNTYuNTY3IDI4MC4zMTYgMTQ4LjIwN0MyODEuMjM2IDE0NC44NDcgMjgyLjI1NiAxNDEuNTM3IDI4My4zMjYgMTM4LjIxN0MyODMuODc2IDEzNi40NDcgMjgzLjg3NiAxMzYuNDQ3IDI4NC40NDYgMTM0LjYzN0MyODUuNDk2IDEzMS4yNjcgMjg2LjU2NiAxMjcuODk3IDI4Ny42NDYgMTI0LjUzN0MyODguMTI2IDEyMi45OTcgMjg4LjU5NiAxMjEuNDY3IDI4OS4wNzYgMTE5LjkzN0MyODkuODU2IDExNy40MDcgMjkwLjY0NiAxMTQuODg3IDI5MS40NDYgMTEyLjM3N0MyOTIuODI2IDEwNy45ODcgMjk0LjEzNiAxMDMuNTY3IDI5NS40NTYgOTkuMTU2OUMyOTcuODI2IDkxLjIwNjkgMzAwLjI1NiA4My4yNzY5IDMwMi43MDYgNzUuMzQ2OUMzMDUuMTY2IDY3LjM3NjkgMzA3LjU4NiA1OS4zOTY5IDMwOS45MTYgNTEuMzg2OUMzMTEuNDk2IDQ1Ljk5NjkgMzEzLjEzNiA0MC42MzY5IDMxNC44MzYgMzUuMjg2OUMzMTUuODI2IDMyLjE3NjkgMzE2Ljc3NiAyOS4wNjY5IDMxNy42NjYgMjUuOTI2OUMzMjAuMTQ2IDE3LjMwNjkgMzIyLjc4NiA5LjU4Njg2IDMzMC42NDYgNC41MzY4NkMzMzUuOTE2IDIuMDc2ODYgMzQwLjE5NiAwLjQxNjg1NSAzNDYuMDE2IDAuMzg2ODU1WiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg==" alt=""><strong>loyalin</strong></footer>
+</main></div>
+<dialog class="qr-panel" id="qr-panel" aria-label="QR kartu loyalitas"><button class="qr-close" id="qr-close" type="button" aria-label="Tutup QR" autofocus>×</button><div class="qr-heading"><strong id="qr-business">Sore Coffee</strong><span id="qr-purpose">Scan untuk mendapatkan stamp</span></div><div class="qr-paper"><img id="qr-image" alt="QR identitas kartu Loyalin"></div><div class="qr-identity" id="qr-identity"></div><p id="qr-instruction">Tunjukkan QR ini kepada kasir.</p></dialog>
+
+<dialog class="level-up" id="level-up" aria-labelledby="level-up-title" aria-describedby="level-up-text"><div class="deck-art" id="level-up-art" aria-hidden="true"><div class="level-up-names"><b id="level-up-from"></b><b id="level-up-to"></b></div><span class="level-up-no" id="level-up-no"></span></div><h2 id="level-up-title"></h2><p id="level-up-text"></p><button type="button" id="level-up-close" autofocus>Lihat kartu baru</button></dialog>
+<dialog class="account-panel" id="account-panel" aria-labelledby="account-title"><button class="profile-close" id="account-close" type="button" aria-label="Tutup profil" autofocus>×</button><div class="profile-hero"><div class="profile-avatar" aria-hidden="true">Q</div><h2 id="account-title">Qesar</h2></div><dl class="profile-details"><div class="profile-row"><dt>Nomor WhatsApp</dt><dd><span>+62 812 3456 7890</span><span class="profile-verified" aria-label="Nomor terverifikasi"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10 3 3 7-7"/></svg>Terverifikasi</span></dd></div><div class="profile-row"><dt>Membership</dt><dd>Sore Coffee</dd></div></dl><div class="appearance-field"><span class="appearance-label" id="appearance-label">Tampilan</span><div class="appearance-switch" role="group" aria-labelledby="appearance-label"><button type="button" id="appearance-light" aria-pressed="false" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>Light</button><button type="button" id="appearance-dark" aria-pressed="false" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.2A9 9 0 1 1 10.8 3.1a7 7 0 0 0 10.1 10.1Z"/></svg>Dark</button><button type="button" id="appearance-system" aria-pressed="true" title="System — ikuti perangkat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>System</button></div></div></dialog>
+<dialog class="sheet" id="archive-sheet" aria-labelledby="archive-sheet-title"><div class="grip" aria-hidden="true"></div><div class="sheet-heading"><div><h2 id="archive-sheet-title">Riwayat kartu</h2><p class="sheet-status" id="archive-status"></p></div><div class="sheet-tools"><button type="button" class="icon-share" id="share-archive" aria-label="Bagikan kartu" title="Bagikan kartu"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></button><button type="button" class="sheet-close" id="archive-close" aria-label="Tutup riwayat">×</button></div></div><div class="sheet-body" id="archive-body"><div class="archive-card-wrap"><div class="scene" id="archive-scene" tabindex="0" role="group" aria-label="Kartu 3D interaktif. Geser dengan mouse atau jari. Gunakan tombol panah untuk memutar."><div class="rotator" id="archive-rotator"><div class="card-core" aria-hidden="true"><i style="--z:-5px;--edge:#424144"></i><i style="--z:-4px;--edge:#242326"></i><i style="--z:-3px;--edge:#343235"></i><i style="--z:-2px;--edge:#29282b"></i><i style="--z:-1px;--edge:#383639"></i><i style="--z:0px;--edge:#2c2b2d"></i><i style="--z:1px;--edge:#3e3c40"></i><i style="--z:2px;--edge:#2b2a2c"></i><i style="--z:3px;--edge:#38363a"></i><i style="--z:4px;--edge:#29282b"></i><i style="--z:5px;--edge:#454448"></i><b class="wall wall-left"></b><b class="wall wall-right"></b><b class="wall wall-top"></b><b class="wall wall-bottom"></b></div><section class="face front" id="archive-front"><div class="heading"><div class="name" id="archive-front-name">Sore Coffee</div><div class="bio" id="archive-front-bio">Coffee &amp; slow mornings.</div><span id="archive-card-cycle" class="card-cycle"><b>Kenalan</b>Level 1</span></div><div class="canvas"><div class="foil-contours" aria-hidden="true"></div><button type="button" id="archive-show-qr" class="show-qr card-qr-button" aria-label="Tampilkan QR kartu" title="Tampilkan QR kartu" aria-controls="qr-panel" aria-haspopup="dialog" aria-expanded="false"><span class="chip-contacts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></button><div class="card-identity"><span class="id-label">CARD ID</span><span class="id-number" id="archive-card-id" aria-live="polite">----</span></div><div><div class="progress"><span id="archive-earned">2</span><span class="target">/<span id="archive-goal">10</span></span><span class="unit">Stamp</span></div><div class="reward" id="archive-front-reward">Kumpulkan 10 stamp, gratis 1 kopi.</div></div><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDk4IiBoZWlnaHQ9IjQyNiIgdmlld0JveD0iMCAwIDQ5OCA0MjYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xMDIuMTExIDAuMTNDMTAzLjI1MSAwLjEyIDEwNC4zODEgMC4xMiAxMDUuNTUxIDAuMTFDMTA5LjMwMSAwLjA5IDExMy4wNDEgMC4wOSAxMTYuNzkxIDAuMUMxMTkuNDAxIDAuMSAxMjIuMDExIDAuMDkgMTI0LjYyMSAwLjA4QzEzMC4wOTEgMC4wNyAxMzUuNTYxIDAuMDggMTQxLjA0MSAwLjA5QzE0Ny4zNDEgMC4xIDE1My42NDEgMC4wOSAxNTkuOTUxIDAuMDZDMTY2LjAzMSAwLjAzIDE3Mi4xMjEgMC4wMyAxNzguMjExIDAuMDRDMTgwLjc5MSAwLjA0IDE4My4zNzEgMC4wMyAxODUuOTUxIDAuMDJDMTg5LjU2MSAtMy43MjUyOWUtMDkgMTkzLjE3MSAwLjAyIDE5Ni43OTEgMC4wM0MxOTcuODQxIDAuMDIgMTk4LjkwMSAwLjAxIDE5OS45OTEgMEMyMDcuOTYxIDAuMDggMjE0LjcwMSAxLjc0IDIyMS4yNjEgNi4zOUMyMjcuOTYxIDEzLjM2IDIyOS45OTEgMTguODQgMjI5Ljg5MSAyOC40N0MyMjkuNDYxIDMzLjg0IDIyNy44NTEgMzguNzggMjI2LjIxMSA0My44OUMyMjUuNjcxIDQ1LjYzIDIyNS42NzEgNDUuNjMgMjI1LjEzMSA0Ny40MUMyMjMuOTgxIDUxLjEyIDIyMi44MTEgNTQuODMgMjIxLjY0MSA1OC41M0MyMjAuODkxIDYwLjk2IDIyMC4xNDEgNjMuMzkgMjE5LjM5MSA2NS44MkMyMTYuNzMxIDc0LjQ0IDIxNC4wNDEgODMuMDQgMjExLjM1MSA5MS42NUMyMDcuMzAxIDEwNC42MSAyMDMuMjkxIDExNy41NiAxOTkuNjExIDEzMC42MkMxOTcuNzYxIDEzNy4xNiAxOTUuNzYxIDE0My42NCAxOTMuNjQxIDE1MC4xQzE5MC40MTEgMTYwLjA3IDE4Ny4zMzEgMTcwLjA5IDE4NC4zNTEgMTgwLjE0QzE4MC43NjEgMTkyLjI1IDE3Ny4xMDEgMjA0LjM0IDE3My4zOTEgMjE2LjQxQzE3My4wNTEgMjE3LjUyIDE3Mi43MTEgMjE4LjYzIDE3Mi4zNjEgMjE5Ljc4QzE3Mi4wMzEgMjIwLjgzIDE3MS43MTEgMjIxLjg4IDE3MS4zODEgMjIyLjk2QzE3MS4wOTEgMjIzLjg5IDE3MC44MDEgMjI0LjgyIDE3MC41MTEgMjI1Ljc4QzE2OS44OTEgMjI3Ljc2IDE2OS4yMzEgMjI5LjczIDE2OC41NjEgMjMxLjY5QzE2Ni4zMTEgMjM4LjY4IDE2Ni42NDEgMjQ2LjMgMTY5LjcwMSAyNTIuOTdDMTczLjY4MSAyNTkuODYgMTc5LjA1MSAyNjQuMDkgMTg2LjY0MSAyNjYuNTNDMTg5LjUyMSAyNjYuOTQgMTkyLjM0MSAyNjYuOTMgMTk1LjI0MSAyNjYuOTFDMTk2LjA4MSAyNjYuOTEgMTk2LjkzMSAyNjYuOTEgMTk3Ljc5MSAyNjYuOTJDMjAwLjYwMSAyNjYuOTMgMjAzLjQwMSAyNjYuOTEgMjA2LjIwMSAyNjYuOUMyMDguMjIxIDI2Ni45MSAyMTAuMjQxIDI2Ni45MSAyMTIuMjUxIDI2Ni45MUMyMTYuNTkxIDI2Ni45MiAyMjAuOTIxIDI2Ni45MiAyMjUuMjYxIDI2Ni45MUMyMzIuMTIxIDI2Ni45IDIzOC45NzEgMjY2LjkxIDI0NS44MzEgMjY2LjkzQzI2Mi44NzEgMjY2Ljk3IDI3OS45MDEgMjY2Ljk3IDI5Ni45NDEgMjY2Ljk3QzMxMC4xODEgMjY2Ljk3IDMyMy40MjEgMjY2Ljk4IDMzNi42NjEgMjY3LjAxQzM0My40NzEgMjY3LjAzIDM1MC4yOTEgMjY3LjAzIDM1Ny4xMDEgMjY3LjAxQzM2MS4zNTEgMjY3IDM2NS41OTEgMjY3LjAxIDM2OS44MzEgMjY3LjAzQzM3MS44MDEgMjY3LjAzIDM3My43NjEgMjY3LjAzIDM3NS43MjEgMjY3LjAyQzM3OC40MTEgMjY3LjAxIDM4MS4xMDEgMjY3LjAyIDM4My43OTEgMjY3LjA0QzM4NC45NDEgMjY3LjAyIDM4NC45NDEgMjY3LjAyIDM4Ni4xMjEgMjY3LjAxQzM5My4zMzEgMjY3LjEgMzk4LjkyMSAyNjkuNzUgNDA0Ljg5MSAyNzMuNjZDNDEwLjg3MSAyNzkuOTEgNDEzLjEyMSAyODUuODggNDEyLjk0MSAyOTQuNDdDNDEyLjQwMSAzMDAuMDQgNDEwLjcxMSAzMDUuMjIgNDA5LjAyMSAzMTAuNTNDNDA4LjY1MSAzMTEuNzIgNDA4LjI5MSAzMTIuOSA0MDcuOTExIDMxNC4xMkM0MDYuODQxIDMxNy41OSA0MDUuNzQxIDMyMS4wNiA0MDQuNjQxIDMyNC41M0M0MDQuMDgxIDMyNi4zMyA0MDMuNTExIDMyOC4xMiA0MDIuOTUxIDMyOS45MkM0MDIuMjExIDMzMi4yNyA0MDEuNDcxIDMzNC42MiA0MDAuNzIxIDMzNi45N0MzOTkuMTcxIDM0MS44MyAzOTcuNjkxIDM0Ni43IDM5Ni4yNzEgMzUxLjZDMzkxLjU2MSAzNjcuNzQgMzg2LjYwMSAzODMuOCAzODEuMzkxIDM5OS43OEMzODEuMDgxIDQwMC43OCAzODAuNzYxIDQwMS43NyAzODAuNDMxIDQwMi43OUMzNzcuNzAxIDQxMS4wNyAzNzQuNjcxIDQxNy4yIDM2Ni43NjEgNDIxLjU3QzM1Ni41ODEgNDI2LjA4IDM0NS40OTEgNDI1LjA5IDMzNC42MDEgNDI1LjA0QzMzMi4yNTEgNDI1LjA0IDMyOS45MTEgNDI1LjA1IDMyNy41NzEgNDI1LjA1QzMyMS4yMzEgNDI1LjA3IDMxNC45MDEgNDI1LjA1IDMwOC41NjEgNDI1LjA0QzMwMi42MDEgNDI1LjAzIDI5Ni42MzEgNDI1LjAzIDI5MC42NjEgNDI1LjAzQzI3OC44NDEgNDI1LjA0IDI2Ny4wMjEgNDI1LjAzIDI1NS4xOTEgNDI1QzI0My43NDEgNDI0Ljk4IDIzMi4yODEgNDI0Ljk3IDIyMC44MzEgNDI0Ljk4QzIwOC4zMzEgNDI0Ljk5IDE5NS44NDEgNDI0Ljk5IDE4My4zNDEgNDI0Ljk4QzE3Ni43MzEgNDI0Ljk3IDE3MC4xMzEgNDI0Ljk3IDE2My41MjEgNDI0Ljk3QzE1Ny4zMTEgNDI0Ljk4IDE1MS4xMDEgNDI0Ljk3IDE0NC44OTEgNDI0Ljk1QzE0Mi42MTEgNDI0Ljk0IDE0MC4zNDEgNDI0Ljk0IDEzOC4wNjEgNDI0Ljk1QzEzNC45NTEgNDI0Ljk1IDEzMS44NDEgNDI0Ljk0IDEyOC43MjEgNDI0LjkyQzEyNy4zODEgNDI0LjkzIDEyNy4zODEgNDI0LjkzIDEyNi4wMTEgNDI0Ljk0QzExNi4xNTEgNDI0Ljg0IDEwNy4xMTEgNDIxLjcxIDk5Ljg3MDcgNDE0Ljg1Qzk1LjY3MDcgNDEwLjI4IDkyLjMyMDcgNDA1LjE5IDg4LjkzMDcgMzk5Ljk5Qzg2LjMzMDcgMzk2LjAyIDgzLjU4MDcgMzkyLjE1IDgwLjgzMDcgMzg4LjI4Qzc2LjM1MDcgMzgxLjk3IDcxLjkzMDcgMzc1LjYzIDY3LjU2MDcgMzY5LjI0QzYzLjk2MDcgMzYzLjk4IDYwLjMwMDcgMzU4Ljc1IDU2LjY0MDcgMzUzLjUzQzU1LjU2MDcgMzUxLjk4IDU0LjQ3MDcgMzUwLjQ0IDUzLjM5MDcgMzQ4Ljg5QzUyLjg1MDcgMzQ4LjEyIDUyLjMxMDcgMzQ3LjM1IDUxLjc2MDcgMzQ2LjU2QzUwLjU5MDcgMzQ0Ljg5IDQ5LjQyMDcgMzQzLjIyIDQ4LjI2MDcgMzQxLjU1QzQ1LjIzMDcgMzM3LjI0IDQyLjIxMDcgMzMyLjkyIDM5LjE4MDcgMzI4LjZDMzQuMzAwNyAzMjEuNjMgMjkuNDEwNyAzMTQuNjUgMjQuNTYwNyAzMDcuNjZDMjMuODcwNyAzMDYuNjYgMjMuMTgwNyAzMDUuNjcgMjIuNDcwNyAzMDQuNjVDMjEuMTAwNyAzMDIuNjcgMTkuNzIwNyAzMDAuNyAxOC4zNTA3IDI5OC43MkMxNS40MzA3IDI5NC41MSAxMi41MDA3IDI5MC4zMSA5LjQ4MDcxIDI4Ni4xOEM5LjAxMDcxIDI4NS41NCA4LjU1MDcgMjg0LjkgOC4wNzA3IDI4NC4yNUM2Ljg3MDcgMjgyLjYyIDUuNjcwNyAyODEgNC40NjA3IDI3OS4zN0MtMC44NjkyOTggMjcxLjA1IC0wLjcwOTI5NSAyNjEuMDEgMS4yNjA3IDI1MS41OUM0LjA2MDcgMjQwLjI2IDcuNjcwNyAyMjkuMTQgMTEuNDcwNyAyMTguMUMxMi43OTA3IDIxNC4wOSAxMy45MjA3IDIxMC4wNSAxNS4wMjA3IDIwNS45N0MxNi44ODA3IDE5OS4xIDE4Ljk1MDcgMTkyLjMxIDIxLjE0MDcgMTg1LjUzQzIzLjI2MDcgMTc4Ljk4IDI1LjI4MDcgMTcyLjQzIDI3LjA4MDcgMTY1Ljc4QzI5LjM1MDcgMTU3LjM5IDMxLjkxMDcgMTQ5LjA5IDM0LjQ5MDcgMTQwLjc4QzM2Ljk4MDcgMTMyLjc0IDM5LjM5MDcgMTI0LjY3IDQxLjc3MDcgMTE2LjZDNDQuMDQwNyAxMDguODYgNDYuMzcwNyAxMDEuMTUgNDguODMwNyA5My40N0M1MC43MTA3IDg3LjYxIDUyLjQ2MDcgODEuNzMgNTQuMDgwNyA3NS43OEM1Ni40NjA3IDY3LjA0IDU5LjA4MDcgNTguMzggNjEuNzUwNyA0OS43MkM2My4xMDA3IDQ1LjM0IDY0LjQwMDcgNDAuOTYgNjUuNjkwNyAzNi41N0M2Ni4wNDA3IDM1LjQxIDY2LjM4MDcgMzQuMjUgNjYuNzQwNyAzMy4wNUM2Ny40MTA3IDMwLjgxIDY4LjA3MDcgMjguNTYgNjguNzEwNyAyNi4zMUM3MC45OTA3IDE4LjczIDczLjc0MDcgMTEuNDEgODAuMDIwNyA2LjIyQzgwLjU0MDcgNS43NyA4MS4wNjA3IDUuMzIgODEuNjAwNyA0Ljg2Qzg4LjQyMDcgMC40MyA5NC4xNDA3IDAuMSAxMDIuMTExIDAuMTNaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzQ2LjAxNiAwLjM4Njg1NUMzNDcuMTM2IDAuMzc2ODU1IDM0OC4yNDYgMC4zNzY4NTUgMzQ5LjM5NiAwLjM2Njg1NUMzNTAuNjI2IDAuMzY2ODU1IDM1MS44NDYgMC4zNTY4NTUgMzUzLjEwNiAwLjM1Njg1NUMzNTUuMDQ2IDAuMzQ2ODU1IDM1NS4wNDYgMC4zNDY4NTUgMzU3LjAxNiAwLjMzNjg1NUMzNjEuMjk2IDAuMzE2ODU1IDM2NS41NzYgMC4zMDY4NTUgMzY5Ljg1NiAwLjI5Njg1NUMzNzEuMzM2IDAuMjg2ODU1IDM3Mi44MTYgMC4yODY4NTUgMzc0LjI4NiAwLjI4Njg1NUMzODEuMjM2IDAuMjY2ODU1IDM4OC4xNzYgMC4yNDY4NTUgMzk1LjExNiAwLjIzNjg1NUM0MDMuMTE2IDAuMjM2ODU1IDQxMS4xMTYgMC4yMDY4NTUgNDE5LjEwNiAwLjE2Njg1NUM0MjUuMjk2IDAuMTM2ODU1IDQzMS40ODYgMC4xMTY4NTUgNDM3LjY3NiAwLjExNjg1NUM0NDEuMzY2IDAuMTE2ODU1IDQ0NS4wNjYgMC4xMDY4NTUgNDQ4Ljc1NiAwLjA3Njg1NTVDNDUyLjg4NiAwLjA1Njg1NTUgNDU3LjAxNiAwLjA1Njg1NTUgNDYxLjEzNiAwLjA2Njg1NTVDNDYyLjM0NiAwLjA0Njg1NTUgNDYzLjU1NiAwLjAzNjg1NTUgNDY0LjgwNiAwLjAyNjg1NTVDNDczLjU0NiAwLjA3Njg1NTUgNDgxLjkzNiAxLjQzNjg2IDQ4OS4wNzYgNi44NDY4NkM0OTUuMjM2IDEzLjI5NjkgNDk3LjEzNiAxOS45MjY5IDQ5Ny4wNTYgMjguNjk2OUM0OTYuMTM2IDM3LjIzNjkgNDkzLjExNiA0NS4zODY5IDQ5MC41MTYgNTMuNTM2OUM0ODkuOTM2IDU1LjM3NjkgNDg5LjM2NiA1Ny4yMjY5IDQ4OC43ODYgNTkuMDc2OUM0ODcuNjM2IDYyLjc3NjkgNDg2LjQ4NiA2Ni40NzY5IDQ4NS4zMTYgNzAuMTY2OUM0ODIuOTg2IDc3LjYwNjkgNDgwLjc2NiA4NS4wNzY5IDQ3OC41MzYgOTIuNTM2OUM0NzYuNzA2IDk4LjY2NjkgNDc0Ljg1NiAxMDQuNzk3IDQ3My4wMDYgMTEwLjkxN0M0NzIuNTk2IDExMi4yODcgNDcyLjE3NiAxMTMuNjU3IDQ3MS43NjYgMTE1LjAzN0M0NzAuNzA2IDExOC41MjcgNDY5LjY1NiAxMjIuMDI3IDQ2OC41OTYgMTI1LjUyN0M0NjYuODk2IDEzMS4xNzcgNDY1LjE4NiAxMzYuODI3IDQ2My40ODYgMTQyLjQ3N0M0NjIuODk2IDE0NC40MTcgNDYyLjMxNiAxNDYuMzY3IDQ2MS43MjYgMTQ4LjMwN0M0NjEuMzY2IDE0OS41MDcgNDYxLjAwNiAxNTAuNjk3IDQ2MC42MzYgMTUxLjkzN0M0NjAuMjk2IDE1My4wNTcgNDU5Ljk0NiAxNTQuMTg3IDQ1OS41OTYgMTU1LjM0N0M0NTguOTg2IDE1Ny4zOTcgNDU4LjM3NiAxNTkuNDU3IDQ1Ny43NzYgMTYxLjUxN0M0NTcuMzg2IDE2Mi44NDcgNDU3LjM4NiAxNjIuODQ3IDQ1Ni45ODYgMTY0LjIwN0M0NTYuNzY2IDE2NC45NzcgNDU2LjU0NiAxNjUuNzM3IDQ1Ni4zMTYgMTY2LjUyN0M0NTMuOTE2IDE3My42NTcgNDQ4LjIzNiAxNzguNTI3IDQ0MS44NDYgMTgyLjA5N0M0MzYuMjM2IDE4NC40MzcgNDMwLjIyNiAxODMuOTY3IDQyNC4yNDYgMTgzLjk1N0M0MjIuODk2IDE4My45NTcgNDIxLjUzNiAxODMuOTY3IDQyMC4xODYgMTgzLjk3N0M0MTYuNTE2IDE4My45OTcgNDEyLjg1NiAxODQuMDA3IDQwOS4xOTYgMTg0LjAwN0M0MDYuMTI2IDE4NC4wMDcgNDAzLjA1NiAxODQuMDA3IDM5OS45OTYgMTg0LjAxN0MzOTIuNzU2IDE4NC4wMzcgMzg1LjUxNiAxODQuMDM3IDM3OC4yNzYgMTg0LjAzN0MzNzAuODI2IDE4NC4wMjcgMzYzLjM3NiAxODQuMDQ3IDM1NS45MjYgMTg0LjA4N0MzNDkuNTE2IDE4NC4xMTcgMzQzLjEwNiAxODQuMTI3IDMzNi42OTYgMTg0LjEyN0MzMzIuODc2IDE4NC4xMjcgMzI5LjA0NiAxODQuMTI3IDMyNS4yMjYgMTg0LjE1N0MzMjEuNjI2IDE4NC4xNzcgMzE4LjAzNiAxODQuMTc3IDMxNC40MzYgMTg0LjE1N0MzMTIuNDk2IDE4NC4xNDcgMzEwLjU2NiAxODQuMTY3IDMwOC42MjYgMTg0LjE4N0MyOTkuNzg2IDE4NC4xMDcgMjkyLjc5NiAxODIuNDE3IDI4Ni4yMDYgMTc2LjI1N0MyODUuNjg2IDE3NS41MTcgMjg1LjE3NiAxNzQuNzg3IDI4NC42NDYgMTc0LjAzN0MyODQuMTA2IDE3My4yOTcgMjgzLjU2NiAxNzIuNTY3IDI4My4wMTYgMTcxLjgxN0MyNzguNTQ2IDE2NC4zOTcgMjc4LjYxNiAxNTYuNTY3IDI4MC4zMTYgMTQ4LjIwN0MyODEuMjM2IDE0NC44NDcgMjgyLjI1NiAxNDEuNTM3IDI4My4zMjYgMTM4LjIxN0MyODMuODc2IDEzNi40NDcgMjgzLjg3NiAxMzYuNDQ3IDI4NC40NDYgMTM0LjYzN0MyODUuNDk2IDEzMS4yNjcgMjg2LjU2NiAxMjcuODk3IDI4Ny42NDYgMTI0LjUzN0MyODguMTI2IDEyMi45OTcgMjg4LjU5NiAxMjEuNDY3IDI4OS4wNzYgMTE5LjkzN0MyODkuODU2IDExNy40MDcgMjkwLjY0NiAxMTQuODg3IDI5MS40NDYgMTEyLjM3N0MyOTIuODI2IDEwNy45ODcgMjk0LjEzNiAxMDMuNTY3IDI5NS40NTYgOTkuMTU2OUMyOTcuODI2IDkxLjIwNjkgMzAwLjI1NiA4My4yNzY5IDMwMi43MDYgNzUuMzQ2OUMzMDUuMTY2IDY3LjM3NjkgMzA3LjU4NiA1OS4zOTY5IDMwOS45MTYgNTEuMzg2OUMzMTEuNDk2IDQ1Ljk5NjkgMzEzLjEzNiA0MC42MzY5IDMxNC44MzYgMzUuMjg2OUMzMTUuODI2IDMyLjE3NjkgMzE2Ljc3NiAyOS4wNjY5IDMxNy42NjYgMjUuOTI2OUMzMjAuMTQ2IDE3LjMwNjkgMzIyLjc4NiA5LjU4Njg2IDMzMC42NDYgNC41MzY4NkMzMzUuOTE2IDIuMDc2ODYgMzQwLjE5NiAwLjQxNjg1NSAzNDYuMDE2IDAuMzg2ODU1WiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg==" alt="Loyalin"></div></div></section><section class="face back" id="archive-back" aria-hidden="true"><div class="heading"><div class="name" id="archive-back-name">Sore Coffee</div><span class="back-progress" id="archive-back-progress">2/10 Stamp</span></div><div class="canvas"><div class="stamps" id="archive-stamps" aria-label="2 dari 10 stempel"></div><div class="reward-overlay" id="archive-reward-overlay" hidden aria-hidden="true"><div class="reward-seal">✦</div><div class="reward-over-title">Reward unlocked</div><div class="reward-over-detail" id="archive-reward-over-detail"></div></div></div></section></div><div class="reward-sparks" id="archive-reward-sparks" aria-hidden="true" hidden><i style="--sx:100.0%;--sy:50.0%;--spin:-200deg;--spark-delay:0ms;--spark-color:#f0c670"></i><i style="--sx:104.2%;--sy:68.9%;--spin:-100deg;--spark-delay:25ms;--spark-color:#fff0bb"></i><i style="--sx:101.8%;--sy:90.6%;--spin:0deg;--spark-delay:50ms;--spark-color:#cda15a"></i><i style="--sx:79.4%;--sy:92.9%;--spin:100deg;--spark-delay:75ms;--spark-color:#fffaf0"></i><i style="--sx:67.6%;--sy:108.0%;--spin:200deg;--spark-delay:100ms;--spark-color:#f0c670"></i><i style="--sx:50.0%;--sy:119.0%;--spin:-200deg;--spark-delay:0ms;--spark-color:#fff0bb"></i><i style="--sx:34.5%;--sy:100.4%;--spin:-100deg;--spark-delay:25ms;--spark-color:#cda15a"></i><i style="--sx:16.5%;--sy:99.4%;--spin:0deg;--spark-delay:50ms;--spark-color:#fffaf0"></i><i style="--sx:-1.8%;--sy:90.6%;--spin:100deg;--spark-delay:75ms;--spark-color:#f0c670"></i><i style="--sx:2.4%;--sy:66.4%;--spin:200deg;--spark-delay:100ms;--spark-color:#fff0bb"></i><i style="--sx:-7.0%;--sy:50.0%;--spin:-200deg;--spark-delay:0ms;--spark-color:#cda15a"></i><i style="--sx:-10.9%;--sy:28.7%;--spin:-100deg;--spark-delay:25ms;--spark-color:#fffaf0"></i><i style="--sx:9.5%;--sy:18.8%;--spin:0deg;--spark-delay:50ms;--spark-color:#f0c670"></i><i style="--sx:16.5%;--sy:0.6%;--spin:100deg;--spark-delay:75ms;--spark-color:#fff0bb"></i><i style="--sx:30.2%;--sy:-15.6%;--spin:200deg;--spark-delay:100ms;--spark-color:#cda15a"></i><i style="--sx:50.0%;--sy:-3.0%;--spin:-200deg;--spark-delay:0ms;--spark-color:#fffaf0"></i><i style="--sx:67.6%;--sy:-8.0%;--spin:-100deg;--spark-delay:25ms;--spark-color:#f0c670"></i><i style="--sx:87.6%;--sy:-5.8%;--spin:0deg;--spark-delay:50ms;--spark-color:#fff0bb"></i><i style="--sx:90.5%;--sy:18.8%;--spin:100deg;--spark-delay:75ms;--spark-color:#cda15a"></i><i style="--sx:104.2%;--sy:31.1%;--spin:200deg;--spark-delay:100ms;--spark-color:#fffaf0"></i></div></div></div><section class="sheet-history" aria-labelledby="sheet-history-title"><h3 id="sheet-history-title">Riwayat kartu</h3><div class="history-list" id="sheet-history-list"></div></section></div></dialog>
+<dialog class="sheet" id="share-sheet" aria-label="Bagikan gambar kartu"><div class="grip" aria-hidden="true"></div><button type="button" class="sheet-close sheet-share-close" id="share-close" aria-label="Tutup">×</button><img id="share-preview" class="share-preview" alt="Gambar sisi depan dan belakang kartu"><div class="share-destinations"><button id="download-image" type="button" class="destination" disabled aria-label="Simpan gambar untuk dibagikan"><span class="destination-icon save-icon"><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span>Simpan gambar</span></button><button id="share-whatsapp" type="button" class="destination" disabled aria-label="Bagikan melalui WhatsApp"><span class="destination-icon social-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5 5.2 15.6A8.6 8.6 0 1 1 9 19.8L4 21z"/><path d="M9 7.5c-.5-.5-1.5-.4-1.8.7-.5 2.8 3.8 7.1 6.6 7.5 1.1.2 2-.7 2.2-1.5l-3-1.7-1.2 1c-1.5-.6-2.7-1.8-3.3-3.3l1-1.1z"/></svg></span><span>WhatsApp</span></button><button id="share-instagram" type="button" class="destination" disabled aria-label="Bagikan melalui Instagram"><span class="destination-icon social-instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span><span>Instagram</span></button><button id="share-threads" type="button" class="destination" disabled aria-label="Bagikan melalui Threads"><span class="destination-icon social-threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19.8 8.2C18.7 4.7 16.4 3 12 3 6.7 3 4 6.6 4 12s2.7 9 8 9c4.8 0 7.4-2.2 7.4-5.3 0-3.5-3.1-5.1-7.5-5.1-3 0-4.1 1.3-4.1 3.1s1.4 2.7 3.2 2.7c3 0 4.7-2.2 4.7-5.6 0-3.2-1.4-4.7-3.8-4.7-1.7 0-2.7.7-3.5 1.6"/></svg></span><span>Threads</span></button><button id="share-tiktok" type="button" class="destination" disabled aria-label="Bagikan melalui TikTok"><span class="destination-icon social-tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.2v12.3a4.4 4.4 0 1 1-4.4-4.4M14.5 3.2c.6 3.1 2.3 4.5 5.1 4.9"/></svg></span><span>TikTok</span></button><button id="share-telegram" type="button" class="destination" disabled aria-label="Bagikan melalui Telegram"><span class="destination-icon social-telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 4.8 18.4 20c-.2.9-.8 1.1-1.5.6l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.8-8c.4-.4-.1-.6-.7-.2L6.4 13.6 1.7 12c-1-.3-1-1 .3-1.5L20.5 3.4c.9-.4 1.6.2 1.2 1.4z"/></svg></span><span>Telegram</span></button><button id="native-share" type="button" class="destination" disabled aria-label="Buka pilihan aplikasi"><span class="destination-icon native-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></span><span>Lainnya</span></button></div><p class="share-feedback" id="share-feedback" role="status"></p></dialog>
+<script>(()=>{// This page only draws. Its parent (src/pages/pelanggan or the dashboard preview) sends the data by message.
+if(parent===window){location.replace('/');return}
+document.body.style.visibility='hidden';
+const $=id=>document.getElementById(id),logo=document.querySelector('.brand img').src;
+function makeCard(prefix){const $=id=>document.getElementById(prefix+id),scene=$('scene'),stamps=$('stamps');
+let yaw=-17,pitch=8,drag=null;const front=$('front'),back=$('back');
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function orient(){
+  const angle=((yaw%360)+360)%360,rad=angle*Math.PI/180;
+  scene.style.setProperty('--yaw',`${yaw}deg`);
+  scene.style.setProperty('--pitch',`${pitch}deg`);
+  scene.style.setProperty('--shine-x',`${50+Math.sin(rad)*35}%`);
+  scene.style.setProperty('--shine-y',`${50-pitch*.55}%`);
+  scene.style.setProperty('--shadow-w',`${30+52*Math.abs(Math.cos(rad))}%`);
+  scene.style.setProperty('--shadow-offset',`${-Math.sin(rad)*11}px`);
+  const rear=Math.cos(rad)<0;
+  front.setAttribute('aria-hidden',String(rear));back.setAttribute('aria-hidden',String(!rear));$('show-qr').tabIndex=rear?-1:0;$('show-qr').disabled=rear;
+}
+function flip(){yaw+=180;orient()}
+scene.addEventListener('pointerdown',e=>{if(e.target.closest?.('.card-qr-button'))return;if(!e.isPrimary||e.button!==0||drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};scene.classList.add('dragging');scene.setPointerCapture(e.pointerId);e.preventDefault()});
+scene.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;if(!drag.moved)return;yaw=drag.yaw+dx*.85;pitch=clamp(drag.pitch-dy*.65,-70,70);orient()});
+function endDrag(e,cancelled=false){if(!drag||drag.id!==e.pointerId)return;const moved=drag.moved;drag=null;scene.classList.remove('dragging');if(scene.hasPointerCapture(e.pointerId))scene.releasePointerCapture(e.pointerId);if(!moved&&!cancelled)flip()}
+scene.addEventListener('pointerup',e=>endDrag(e));scene.addEventListener('pointercancel',e=>endDrag(e,true));scene.addEventListener('lostpointercapture',e=>endDrag(e,true));
+scene.addEventListener('keydown',e=>{if(e.target.closest?.('.card-qr-button'))return;switch(e.key){case 'ArrowLeft':yaw-=18;break;case 'ArrowRight':yaw+=18;break;case 'ArrowUp':pitch=clamp(pitch+12,-70,70);break;case 'ArrowDown':pitch=clamp(pitch-12,-70,70);break;case 'Enter':case ' ':yaw+=180;break;case 'Home':yaw=-17;pitch=8;break;default:return}e.preventDefault();orient()});
+orient();
+function applyCardAppearance(theme,finish){scene.classList.remove(...['aurora','forest','berry','ocean','amber','graphite'].map(x=>'theme-'+x),...['matte','pearl','prism','chrome'].map(x=>'finish-'+x));if(['forest','berry','ocean','amber','graphite'].includes(theme))scene.classList.add('theme-'+theme);if(['pearl','prism','chrome'].includes(finish))scene.classList.add('finish-'+finish)}
+function showCard(rec){
+ applyCardAppearance(rec.theme,rec.finish);
+ $('front-name').textContent=$('back-name').textContent=rec.business;
+ $('front-bio').textContent=rec.bio;$('front-reward').textContent=rec.reward;
+ $('card-id').textContent=formatId(rec.id);const levelName=document.createElement('b');levelName.textContent=rec.level||'';$('card-cycle').replaceChildren(levelName,'Level '+(rec.levelNo||rec.cycle));
+ $('earned').textContent=rec.earned;$('goal').textContent=rec.goal;$('back-progress').textContent=rec.earned+'/'+rec.goal+' Stamp';
+ const cols=rec.goal<=6?3:rec.goal<=12?Math.ceil(rec.goal/2):rec.goal<=15?5:7;
+ stamps.style.setProperty('--cols',cols);stamps.style.setProperty('--rows',Math.ceil(rec.goal/cols));
+ stamps.setAttribute('aria-label',rec.earned+' dari '+rec.goal+' stempel');stamps.replaceChildren();
+ for(let i=0;i<rec.goal;i++){const slot=document.createElement('span');slot.className='stamp'+(i===rec.goal-1?' last':'');slot.setAttribute('aria-label','Stempel '+(i+1)+(i<rec.earned?', terkumpul':''));if(i<rec.earned)addMedallion(slot,false,rec.icon);else slot.textContent=i+1;stamps.append(slot)}
+ yaw=Math.round(yaw/360)*360-10;pitch=5;orient();
+}
+
+// Turns the card over, presses the new stamps from `from` on, and ends with the reward moment when the card is full.
+async function playStamps(rec,from){
+ showCard({...rec,earned:from});if(reducedMotion()){showCard(rec);return}
+ yaw-=170;const turned=yaw;orient();await wait(650);
+ for(let i=from;i<rec.earned;i++){const slot=stamps.children[i];slot.setAttribute('aria-label','Stempel '+(i+1)+', terkumpul');addMedallion(slot,true,rec.icon);await wait(115)}
+ $('earned').textContent=rec.earned;$('back-progress').textContent=rec.earned+'/'+rec.goal+' Stamp';stamps.setAttribute('aria-label',rec.earned+' dari '+rec.goal+' stempel');
+ await wait(rec.earned===rec.goal?750:1900);
+ if(rec.earned===rec.goal){
+  const overlay=$('reward-overlay'),sparks=$('reward-sparks');$('reward-over-detail').textContent=rec.reward;
+  overlay.hidden=sparks.hidden=false;overlay.classList.add('reward-play');scene.classList.add('reward-glow');
+  await wait(1700);sparks.hidden=true;scene.classList.remove('reward-glow');await wait(1050);overlay.hidden=true;overlay.classList.remove('reward-play');
+ }
+ if(yaw===turned&&!drag){yaw+=180;orient()}
+}
+return {showCard,playStamps,trigger:$('show-qr'),scene}}
+const wait=ms=>new Promise(done=>setTimeout(done,ms)),reducedMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function numericQrMatrix(value){
+  if(!/^\d{12}$/.test(value))throw new Error('Demo card ID must contain exactly 12 digits');
+  const bits=[],push=(n,len)=>{for(let i=len-1;i>=0;i--)bits.push((n>>>i)&1)};
+  push(1,4);push(value.length,10);for(let i=0;i<value.length;i+=3)push(Number(value.slice(i,i+3)),10);push(0,4);while(bits.length%8)bits.push(0);
+  const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>(a<<1)|b,0));for(let pad=0;data.length<19;pad++)data.push(pad%2?17:236);
+  function gf(a,b){let p=0;while(b){if(b&1)p^=a;b>>>=1;a<<=1;if(a&256)a^=285}return p}
+  let gen=[1];for(let i=0,root=1;i<7;i++,root=gf(root,2)){const g=Array(gen.length+1).fill(0);gen.forEach((coef,j)=>{g[j]^=coef;g[j+1]^=gf(coef,root)});gen=g}
+  const rem=data.concat(Array(7).fill(0));for(let i=0;i<data.length;i++){const factor=rem[i];for(let j=0;j<gen.length;j++)rem[i+j]^=gf(gen[j],factor)}
+  const codewords=data.concat(rem.slice(19));const n=21,m=Array.from({length:n},()=>Array(n).fill(false)),used=Array.from({length:n},()=>Array(n).fill(false));
+  const set=(x,y,v)=>{if(x>=0&&x<n&&y>=0&&y<n){m[y][x]=!!v;used[y][x]=true}};
+  for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  for(const [cx,cy] of [[3,3],[17,3],[3,17]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,d!==2&&d!==4)}
+  const fmt=0x77c4,bit=i=>(fmt>>>i)&1;for(let i=0;i<6;i++)set(8,i,bit(i));set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));for(let i=9;i<15;i++)set(14-i,8,bit(i));for(let i=0;i<8;i++)set(n-1-i,8,bit(i));for(let i=8;i<15;i++)set(8,n-15+i,bit(i));set(8,n-8,true);
+  let index=0;for(let right=n-1;right>=1;right-=2){if(right===6)right=5;const up=((right+1)&2)===0;for(let j=0;j<n;j++){const y=up?n-1-j:j;for(let k=0;k<2;k++){const x=right-k;if(used[y][x])continue;const v=index<codewords.length*8?((codewords[index>>>3]>>>(7-(index%8)))&1):0;m[y][x]=Boolean(v^((x+y)%2===0?1:0));index++}}}return m;
+}
+const stampArt={
+ coffee:'<path d="M4 8h14v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM18 9h2a3 3 0 0 1 0 6h-2M3 22h17M8 3l1 2m4-3 1 2"/>',
+ burger:'<path d="M3 10a9 9 0 0 1 18 0H3Zm-1 4h20M3 18h18v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM8 6h.1M12 5h.1M16 6h.1"/>',
+ pizza:'<path d="M12 22 3 6a16 16 0 0 1 18 0L12 22ZM5 9a13 13 0 0 1 14 0"/><circle cx="12" cy="12" r="1.2"/><circle cx="15.8" cy="8" r=".8"/><circle cx="9" cy="8" r=".8"/>',
+ boba:'<path d="M8 3h13l-4 6M5 8h14l-2 14H7L5 8Zm-1 0h16M15 3l-3 12"/><circle cx="10" cy="18" r=".8"/><circle cx="14" cy="19" r=".8"/>',
+ donut:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="m6 8 1 1m7-4-.5 1.5m5 5-1.5.5m-3 6-1-1m-5 0 .5-1.5"/>',
+ croissant:'<path d="M3 12c1-5 5-8 9-8s8 3 9 8l1 5c-3 3-6 1-8-2l-2-4-2 4c-2 3-5 5-8 2zM6 7l4 8m8-8-4 8M9 5l3 6 3-6"/>',
+ 'ice-cream':'<path d="M5 12a7 7 0 0 1 14 0M4 12h16v2H4zM7 14l5 9 5-9M10 18h4"/>',
+ utensils:'<path d="M4 3v7m4-7v7M2 3v5a4 4 0 0 0 8 0V3M6 12v10M20 3c-4 2-5 6-5 10h5m0-10v19"/>'
+};
+const stampSources={loyalin:logo};
+for(const [key,art] of Object.entries(stampArt)){stampSources[key]='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg>')}
+function addMedallion(slot,animated,icon=selectedStamp){
+  slot.classList.add('filled');slot.replaceChildren();const img=document.createElement('img');img.src=stampSources[icon]||stampSources.loyalin;img.alt='';slot.append(img);
+  if(animated){slot.classList.add('stamp-new');const ring=document.createElement('i'),glint=document.createElement('i');ring.className='stamp-impact';glint.className='stamp-glint';ring.setAttribute('aria-hidden','true');glint.setAttribute('aria-hidden','true');slot.append(ring,glint);setTimeout(()=>{slot.classList.remove('stamp-new');ring.remove();glint.remove()},750)}
+}
+function renderDeck(list){list.replaceChildren();
+for(const [index,rec] of cardHistory.entries()){const btn=document.createElement('button');btn.type='button';btn.className='deck-card';btn.style.setProperty('--layer',index+1);btn.setAttribute('aria-label',`Buka kartu Level ${rec.levelNo||rec.cycle}${rec.level?` ${rec.level}`:``}, ${rec.redeemed?'reward sudah ditukar':rec.expired?'reward kedaluwarsa':'reward tersedia'}`);btn.setAttribute('aria-pressed',String(viewRecord?.id===rec.id));const head=document.createElement('div');head.className='deck-head';const info=document.createElement('span');info.className='deck-title';info.textContent=rec.business;const num=document.createElement('span');num.className='deck-number';num.textContent='Level '+(rec.levelNo||rec.cycle)+(rec.level?' · '+rec.level:'');const badge=document.createElement('span');badge.className='deck-badge'+(rec.redeemed||rec.expired?' redeemed':'');badge.textContent=rec.redeemed?'Ditukar':rec.expired?'Kedaluwarsa':'Reward tersedia';head.append(info,num,badge);const palette=['aurora','forest','berry','ocean','amber','graphite'].includes(rec.theme)?rec.theme:'aurora';const finish=['matte','pearl','prism','chrome'].includes(rec.finish)?rec.finish:'matte';const art=document.createElement('div');art.className=`deck-art theme-${palette} finish-${finish}`;const id=document.createElement('span');id.className='deck-id';id.textContent=rec.id.replace(/(\d{4})(?=\d)/g,'$1 ');const score=document.createElement('strong');score.textContent=rec.goal+'/'+rec.goal+' Stamp';const reward=document.createElement('span');reward.className='deck-reward';reward.textContent=rec.reward;art.append(id,score,reward);btn.append(head,art);btn.addEventListener('click',()=>openArchive(rec));list.append(btn)}
+}
+function renderHistory(){const box=$('card-history');box.hidden=cardHistory.length===0;renderDeck($('history-list'))}
+
+const program={business:'Sore Coffee',bio:'Coffee & slow mornings.',reward:'Kumpulkan 10 stamp, gratis 1 kopi.',goal:10,theme:'aurora',finish:'matte',icon:'coffee'};
+// Same level colours as the Business Dashboard defaults: aurora, ocean, berry, amber, graphite.
+const activeCard={...program,theme:'berry',id:'487219563104',cycle:3,level:'Sahabat',levelNo:3,earned:2};
+const cardHistory=[
+ {...program,id:'487219563101',cycle:1,level:'Kenalan',levelNo:1,earned:10,redeemed:true,completedAt:'2026-11-22'},
+ {...program,theme:'ocean',id:'487219563102',cycle:2,level:'Teman',levelNo:2,earned:10,redeemed:false,completedAt:'2026-12-19'}
+];
+let viewRecord=null;
+const levelNames=['Kenalan','Teman','Sahabat','Keluarga','Legenda'];
+function renderGoal(){
+ const no=activeCard.levelNo||1,next=levelNames[no],left=activeCard.goal-activeCard.earned,title=document.createElement('strong');
+ $('level-path').replaceChildren(...levelNames.map((_,i)=>{const bar=document.createElement('i');bar.style.setProperty('--fill',(i<no-1?100:i===no-1?activeCard.earned/activeCard.goal*100:0)+'%');return bar}));
+ title.textContent=left+' stamp lagi';$('level-goal-text').replaceChildren(title,next?'Dapat reward dan naik ke level '+next:'Dapat reward. Kamu di level tertinggi');
+}
+// Shown once for each new level. The database remembers the last level this customer has seen.
+let shownLevel=0;
+function levelUpMoment(seen){
+ const no=activeCard.levelNo||1,from=cardHistory.at(-1);
+ if(no<shownLevel)shownLevel=no;
+ if(!from||!from.level||from.levelNo>=no||no<=Math.max(seen,shownLevel))return;
+ shownLevel=no;parent.postMessage({type:'loyalin-level-seen'},location.origin);
+ const name=$('level-up-to'),old=$('level-up-from');name.textContent=activeCard.level;old.textContent=from.level;for(const el of [name,old])el.classList.toggle('long',el.textContent.length>9);
+ $('level-up-no').textContent='Level '+no;$('level-up-art').className='deck-art theme-'+activeCard.theme+' finish-'+activeCard.finish;
+ $('level-up-title').textContent='Kamu naik ke level '+activeCard.level;
+ $('level-up-text').textContent='Kartu '+from.level+' sudah penuh.'+(from.redeemed||from.expired?' Kartu barumu sudah siap diisi.':' Reward-nya siap ditukar, buka dari Riwayat kartu.');
+ $('level-up').showModal();
+}
+$('level-up-close').addEventListener('click',()=>$('level-up').close());
+$('level-up').addEventListener('close',()=>{const scene=activeView.scene;scene.classList.add('archive-enter');scene.addEventListener('animationend',()=>scene.classList.remove('archive-enter'),{once:true})});
+// Long names shrink to fit beside the avatar.
+function fitGreeting(){const h=document.querySelector('.greeting-top h1');h.style.fontSize='';const room=h.parentElement.clientWidth-76;if(h.scrollWidth>room)h.style.fontSize=parseFloat(getComputedStyle(h).fontSize)*room/h.scrollWidth*.98+'px'}
+addEventListener('resize',fitGreeting);
+const qrDialog=$('qr-panel'),archiveSheet=$('archive-sheet'),shareSheet=$('share-sheet');
+const activeView=makeCard(''),archiveView=makeCard('archive-');
+let qrSource=null,qrTrigger=null;
+function formatId(id){return id.replace(/(\d{4})(?=\d)/g,'$1 ')}
+function updateQr(){
+ const rec=qrSource||activeCard,matrix=numericQrMatrix(rec.id);let path='';
+ matrix.forEach((row,y)=>row.forEach((cell,x)=>{if(cell)path+=`M${x+4} ${y+4}h1v1h-1z`}));
+ $('qr-image').src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><rect width="29" height="29" fill="white"/><path d="${path}" fill="black"/></svg>`);
+ $('qr-identity').textContent=formatId(rec.id);$('qr-business').textContent=rec.business;
+ $('qr-purpose').textContent=rec!==activeCard?(rec.redeemed?'Reward sudah ditukar':'Scan untuk penukaran reward'):'Scan untuk mendapatkan stamp';
+ $('qr-instruction').textContent=rec!==activeCard?(rec.redeemed?'Kartu ini tersimpan sebagai riwayat.':rec.reward+' Tunjukkan QR kepada kasir.'):'Tunjukkan QR ini kepada kasir.';
+}
+// Staff preview: opened by the Business Dashboard in a frame. Read-only, never shows a scannable QR.
+const preview=parent!==window&&new URLSearchParams(location.search).has('preview');
+function showSampleQr(){
+ const eye=(x,y)=>`<path fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z"/>`;
+ $('qr-image').src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29"><path fill="#fff" d="M0 0h29v29H0z"/><g fill="#c9c9c4">${eye(4,4)}${eye(18,4)}${eye(4,18)}</g><text x="14.5" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-size="3.4" fill="#555">Contoh QR</text></svg>`);
+ $('qr-image').alt='Contoh QR, tidak bisa dipindai';$('qr-purpose').textContent='Pratinjau untuk kasir';$('qr-instruction').textContent='QR asli hanya muncul di perangkat pelanggan.';
+}
+function bindQr(view,getRecord){const trigger=view.trigger;trigger.addEventListener('pointerdown',e=>e.stopPropagation());trigger.addEventListener('click',e=>{e.stopPropagation();if(qrDialog.open)return;qrSource=getRecord();if(!qrSource)return;qrTrigger=trigger;updateQr();if(preview)showSampleQr();qrDialog.showModal();trigger.setAttribute('aria-expanded','true')})}
+bindQr(activeView,()=>activeCard);bindQr(archiveView,()=>viewRecord);
+$('qr-close').addEventListener('click',()=>qrDialog.close());qrDialog.addEventListener('close',()=>{qrTrigger?.setAttribute('aria-expanded','false');qrSource=null;qrTrigger=null});
+function outsideClose(dialog){dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()})}outsideClose(qrDialog);
+function renderSheetHistory(){renderDeck($('sheet-history-list'))}
+function showArchiveStatus(rec){$('archive-status').textContent=rec.redeemed?'Reward sudah ditukar':rec.expired?'Reward kedaluwarsa':'Reward tersedia';$('archive-status').classList.toggle('redeemed',!!(rec.redeemed||rec.expired))}
+function openArchive(rec){
+ if(qrDialog.open||shareSheet.open)return;viewRecord=rec;archiveView.showCard(rec);
+ $('archive-sheet-title').textContent='Kartu Level '+(rec.levelNo||rec.cycle)+(rec.level?', '+rec.level:'');
+ showArchiveStatus(rec);
+ if(!archiveSheet.open){renderSheetHistory();archiveSheet.showModal();$('archive-body').scrollTop=0}else{$('archive-body').scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});Array.from($('sheet-history-list').children).forEach((button,index)=>button.setAttribute('aria-pressed',String(cardHistory[index].id===rec.id)))}
+}
+$('archive-close').addEventListener('click',()=>archiveSheet.close());
+archiveSheet.addEventListener('close',()=>{viewRecord=null});
+outsideClose(archiveSheet);
+
+// Appearance preference belongs to this customer browser, not to the loyalty card.
+const appearanceModes=['light','dark','system'];
+const appearanceMedia=typeof matchMedia==='function'?matchMedia('(prefers-color-scheme: dark)'):null;
+let appearancePreference='system';
+try{const saved=localStorage.getItem('loyalin-customer-appearance');if(appearanceModes.includes(saved))appearancePreference=saved}catch{}
+function applyAppearance(){
+ const dark=appearancePreference==='dark'||(appearancePreference==='system'&&appearanceMedia?.matches);
+ document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+ for(const mode of appearanceModes)$('appearance-'+mode).setAttribute('aria-pressed',String(mode===appearancePreference));
+}
+for(const mode of appearanceModes)$('appearance-'+mode).addEventListener('click',()=>{
+ appearancePreference=mode;try{localStorage.setItem('loyalin-customer-appearance',mode)}catch{}applyAppearance();
+});
+const appearanceChanged=()=>{if(appearancePreference==='system')applyAppearance()};
+if(appearanceMedia?.addEventListener)appearanceMedia.addEventListener('change',appearanceChanged);
+else if(appearanceMedia?.addListener)appearanceMedia.addListener(appearanceChanged);
+applyAppearance();
+
+const account=$('account-panel');$('account-open').addEventListener('click',()=>account.showModal());$('account-close').addEventListener('click',()=>account.close());outsideClose(account);outsideClose($('level-up'));
+// Public artwork is deliberately drawn from an allowlist, not a screenshot of the private card.
+const palettes={
+ aurora:['#263c9c','#985ca4','#eeab66'],forest:['#18392e','#4e8060','#b2c592'],berry:['#632552','#a44b77','#ee9474'],ocean:['#243e9b','#2787bb','#7ad8da'],amber:['#834328','#be7540','#f2c27c'],graphite:['#25272d','#585d68','#a9aab0']
+};
+let shareBlob=null,shareURL=null,shareVersion=0;
+function loadArt(src){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=src})}
+async function createShareArtwork(rec){
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;const c=canvas.getContext('2d');
+ const theme={
+ aurora:['#2f49ac','#30337f','#9c466e','#e89059','#af6fd4','#e7ab71'],
+ forest:['#133b32','#30594a','#497458','#a0b982','#658d65','#658d65'],
+ berry:['#642657','#873d76','#b25464','#ef916e','#c76488','#ef916e'],
+ ocean:['#102858','#175789','#339fbd','#6ed1ed','#353cbd','#339fbd'],
+ amber:['#7a3e22','#b16a31','#d09a54','#e7b076','#713a32','#d09a54'],
+ graphite:['#272b32','#44474d','#777b81','#777c86','#12131a','#777b81']
+ }[rec.theme]||['#2f49ac','#30337f','#9c466e','#e89059','#af6fd4','#e7ab71'];
+ const rr=(x,y,w,h,r,fill,stroke)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=1.8;c.stroke()}};
+ const linear=(x,y,X,Y,colors)=>{const g=c.createLinearGradient(x,y,X,Y);colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));return g};
+ const text=(t,x,y,size,color='#fff',align='left',maxWidth)=>{c.font='400 '+size+'px Arial, sans-serif';c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';if(maxWidth)c.fillText(t,x,y,maxWidth);else c.fillText(t,x,y)};
+ const rad=(x,y,r,color)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');return g};
+ const brand=await loadArt(logo),icon=await loadArt(stampSources[rec.icon]||stampSources.loyalin);
+ const mark=document.createElement('canvas');mark.width=100;mark.height=100;const mc=mark.getContext('2d');mc.drawImage(brand,0,7,100,86);mc.globalCompositeOperation='source-in';mc.fillStyle='#fff';mc.fillRect(0,0,100,100);
+ const W=880,H=W/1.625;
+ // A subtle studio-paper backdrop with a directional pool of light and contour pattern.
+ c.fillStyle=linear(0,0,1080,1920,['#faf9f5','#eeede7','#e3e2dc']);c.fillRect(0,0,1080,1920);
+ c.fillStyle=rad(210,330,1000,'#ffffffbe');c.fillRect(0,0,1080,1920);
+ c.fillStyle=rad(1040,1500,770,'#c7c1b950');c.fillRect(0,0,1080,1920);
+ c.lineWidth=1.6;c.strokeStyle='#5c5a5020';
+ for(let i=0;i<25;i++){c.beginPath();c.ellipse(-210,230,140+i*58,95+i*41,-.55,0,Math.PI*2);c.stroke()}
+ c.strokeStyle='#57564b14';
+ for(let i=0;i<26;i++){c.beginPath();c.ellipse(1200,1660,130+i*54,70+i*35,.65,0,Math.PI*2);c.stroke()}
+ let bgSeed=955;for(let i=0;i<36000;i++){bgSeed=(bgSeed*1664525+1013904223)>>>0;const x=bgSeed%1080;bgSeed=(bgSeed*1664525+1013904223)>>>0;const y=bgSeed%1920;c.fillStyle=i%2?'#ffffff19':'#2b24250a';c.fillRect(x,y,1.4,1.4)}
+ function place(cx,cy,angle){c.translate(cx,cy);c.rotate(angle);c.translate(-W/2,-H/2)}
+
+ // Original dark shell, inset textured gradient, identical card proportions.
+ function shell(backSide){
+  c.shadowColor='#24212648';c.shadowBlur=48;c.shadowOffsetY=28;rr(0,0,W,H,53,linear(0,0,W,H,['#363539','#29292a','#171719']));c.shadowBlur=0;c.shadowOffsetY=0;
+  rr(0,0,W,H,53,null,'#555359');
+  const top=backSide?123:156,outer=21;
+  text(rec.business,56,backSide?79:72,backSide?38:47,'#fff','left',backSide?670:530);
+  if(backSide)text(rec.earned+'/'+rec.goal+' Stamp',W-55,79,30,'#e5e1dd','right');
+  else {text(rec.bio,57,111,25,'#aaa','left',640);text(rec.level||'',W-56,70,29,'#fff','right',220);text('Level '+(rec.levelNo||rec.cycle),W-56,108,23,'#d3d0cd','right')}
+  c.save();c.beginPath();c.roundRect(outer,top,W-outer*2,H-top-outer,44);c.clip();
+  c.fillStyle=linear(outer,top,W,H,[theme[0],theme[1],theme[2]]);c.fillRect(outer,top,W,H-top);
+  for(const [x,y,r,col] of [[W*.79,top+(H-top)*.37,W*.52,theme[3]],[W*.08,top+(H-top)*.08,W*.57,theme[4]],[W*.99,H,W*.45,theme[5]]]){c.fillStyle=rad(x,y,r,col);c.fillRect(outer,top,W,H-top)}
+  if(backSide){c.fillStyle=linear(0,top,W,H,['#17162375','#181824a1']);c.fillRect(outer,top,W,H-top)}
+  if(rec.finish==='pearl'||rec.finish==='prism'||rec.finish==='chrome'){c.fillStyle=linear(0,top,W,H,['#ffffff00',rec.finish==='prism'?'#a9d8f866':'#f5f2e877','#ffffff00']);c.fillRect(outer,top,W,H-top)}
+  let seed=backSide?321:191;for(let i=0;i<18000;i++){seed=(seed*1664525+1013904223)>>>0;const x=outer+seed%(W-outer*2);seed=(seed*1664525+1013904223)>>>0;const y=top+seed%(Math.floor(H-top-outer));c.fillStyle=i%2?'#ffffff12':'#0000000b';c.fillRect(x,y,1.5,1.5)}
+  if(!backSide){c.strokeStyle='#fff3';c.lineWidth=2;for(let i=0;i<22;i++){c.beginPath();c.ellipse(W*1.17,H*.99,65+i*33,38+i*21,-.35,0,Math.PI*2);c.stroke()}}
+  c.restore();rr(outer,top,W-outer*2,H-top-outer,44,null,'#ffffff39');return top;
+ }
+ c.save();place(565,1194,.135);let top=shell(true);
+ const cols=rec.goal<=6?3:rec.goal<=12?Math.ceil(rec.goal/2):rec.goal<=15?5:7,rows=Math.ceil(rec.goal/cols);
+ const zoneX=49,zoneY=top+26,zoneW=W-98,zoneH=H-top-55,cellW=zoneW/cols,cellH=zoneH/rows;
+ const d=Math.min(151,cellW-14,cellH-14),r=d/2;
+ for(let i=0;i<rec.goal;i++){
+  const x=zoneX+(i%cols)*cellW+(cellW-d)/2,y=zoneY+Math.floor(i/cols)*cellH+(cellH-d)/2,filled=i<rec.earned,last=i===rec.goal-1;
+  if(filled){
+   c.shadowColor='#100c1a70';c.shadowBlur=9;c.shadowOffsetY=5;
+   rr(x,y+4,d,d,r,last?'#976b32':'#8d775a');c.shadowBlur=0;c.shadowOffsetY=0;
+   const metal=linear(x,y,x+d,y+d,last?['#ffefb4','#c99c4e','#fff0b5','#ac762d']:['#fff6df','#d8c1a0','#a8967c','#f3e4cd','#bba88b']);
+   rr(x,y,d,d,r,metal,last?'#ffefb4':'#f9ebd3');
+   rr(x+d*.09,y+d*.09,d*.82,d*.82,r*.82,linear(x,y,x+d,y+d,last?['#f9e2a6','#ca9c45','#f9e3a0']:['#ead8bd','#c9b294','#efe1c9']),'#8e765777');
+   c.globalAlpha=.76;c.drawImage(icon,x+d*.265,y+d*.265,d*.47,d*.47);c.globalAlpha=1;
+  }else{
+   rr(x,y,d,d,r,linear(x,y,x+d,y+d,last?['#655034','#292234']:['#151427aa','#15142745']),last?'#e7be7a88':'#ffffff35');
+   rr(x+d*.13,y+d*.13,d*.74,d*.74,r*.74,null,last?'#e7b66c45':'#ffffff25');
+   text(String(i+1),x+r,y+r+d*.08,d*.24,last?'#ffe4a9':'#e7dfe2bd','center');
+  }
+ }
+ c.restore();
+ c.save();place(515,724,-.145);top=shell(false);
+ // Same contact chip visual; masked identification is intentionally nonfunctional on public art.
+ const chipX=W-54-106,chipY=top+36;
+ rr(chipX,chipY,106,80,13,linear(chipX,chipY,chipX+106,chipY+80,['#71624f','#e9d6aa','#b19a74']), '#f9e8c166');
+ for(let row=0;row<2;row++)for(let col=0;col<3;col++){const x=chipX+5+col*33,y=chipY+5+row*35;rr(x,y,30,32,3,linear(x,y,x+30,y+32,['#ffedc5','#c3ad84','#f4e0b8','#b19a73']))}
+ text('CARD ID',58,top+54,20,'#eee9e6');
+ text('•••• •••• ••••',58,top+91,33,'#fff');
+ const progress=rec.earned+'/'+rec.goal;
+ text(progress,54,H-100,92,'#fff','left',420);
+ c.font='400 92px Arial, sans-serif';const pWidth=Math.min(c.measureText(progress).width,420);
+ text('Stamp',64+pWidth,H-102,38,'#fff');
+ text(rec.reward,56,H-51,27,'#fff','left',W-185);
+ c.drawImage(mark,W-116,H-112,70,70);
+ c.restore();
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG gagal dibuat')),'image/png'));
+}
+const socialTargets={whatsapp:['WhatsApp','https://web.whatsapp.com/'],instagram:['Instagram','https://www.instagram.com/'],threads:['Threads','https://www.threads.com/'],tiktok:['TikTok','https://www.tiktok.com/'],telegram:['Telegram','https://web.telegram.org/']};
+function setShareBusy(busy){$('download-image').disabled=busy;$('native-share').disabled=busy;for(const app of Object.keys(socialTargets))$('share-'+app).disabled=busy}
+async function openShare(rec){
+ if(!rec||shareSheet.open)return;const version=++shareVersion;shareBlob=null;$('share-feedback').textContent='Menyiapkan gambar…';setShareBusy(true);$('share-preview').removeAttribute('src');shareSheet.showModal();
+ try{const blob=await createShareArtwork(rec);if(version!==shareVersion)return;shareBlob=blob;shareURL=URL.createObjectURL(blob);const file=new File([blob],'loyalin-loyalty-story.png',{type:'image/png'});const supported=!!(navigator.share&&navigator.canShare?.({files:[file]}));$('native-share').hidden=!supported;$('download-image').hidden=false;$('share-preview').src=shareURL;$('share-feedback').textContent='';setShareBusy(false)}
+ catch{if(version===shareVersion)$('share-feedback').textContent='Gambar gagal dibuat. Tutup lalu coba lagi.'}
+}
+function downloadImage(){if(!shareBlob||!shareURL)return;const a=document.createElement('a');a.href=shareURL;a.download='loyalin-loyalty-story.png';document.body.append(a);a.click();a.remove()}
+$('share-active').addEventListener('click',()=>openShare(activeCard));
+$('share-archive').addEventListener('click',()=>openShare(viewRecord));
+$('share-close').addEventListener('click',()=>shareSheet.close());outsideClose(shareSheet);
+$('share-sheet').addEventListener('close',()=>{++shareVersion;if(shareURL)URL.revokeObjectURL(shareURL);shareURL=null;shareBlob=null;setShareBusy(true)});
+$('download-image').addEventListener('click',downloadImage);
+async function invokeNativeShare(){
+ if(!shareBlob)return;const file=new File([shareBlob],'loyalin-loyalty-story.png',{type:'image/png'});
+ if(navigator.share&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Loyalin'});return}catch(e){if(e.name==='AbortError')return}}
+ $('download-image').hidden=false;$('share-feedback').textContent='Pilihan aplikasi tidak tersedia. Simpan gambar untuk dibagikan.';
+}
+$('native-share').addEventListener('click',invokeNativeShare);
+for(const [key,[name,url]] of Object.entries(socialTargets)){
+ $('share-'+key).addEventListener('click',async()=>{
+  if(!shareBlob)return;
+  const file=new File([shareBlob],'loyalin-loyalty-story.png',{type:'image/png'});
+  if(navigator.share&&navigator.canShare?.({files:[file]})){
+   $('share-feedback').textContent='Pilih '+name+' pada menu berbagi perangkat.';
+   try{await navigator.share({files:[file],title:'Loyalin'});return}catch(e){if(e.name==='AbortError')return}
+  }
+  downloadImage();window.open(url,'_blank','noopener,noreferrer');
+  $('share-feedback').textContent='Gambar disimpan. Unggah secara manual di '+name+'.';
+ });
+}
+
+function showMember(member,business){
+ const hour=new Date().getHours(),heading=document.querySelector('.greeting-top h1');heading.replaceChildren();
+ for(const line of ['Selamat',(hour<4||hour>=18?'malam':hour<11?'pagi':hour<15?'siang':'sore')+',',member.name.split(' ')[0]+'.'])heading.append(...(heading.childNodes.length?[document.createElement('br')]:[]),line.toUpperCase());
+ fitGreeting();
+ for(const el of document.querySelectorAll('.avatar,.profile-avatar'))el.textContent=member.name[0].toUpperCase();
+ $('account-title').textContent=member.name;const [phone,shop]=document.querySelectorAll('.profile-row dd');phone.firstElementChild.textContent=member.phone;shop.textContent=business;
+ if(!member.verified){const badge=document.querySelector('.profile-verified');badge.classList.add('pending');badge.textContent='Belum verifikasi';badge.setAttribute('aria-label','Nomor belum terverifikasi')}
+}
+// A finished card can change while it is open: its reward may be redeemed at the counter.
+function refreshOpenCards(){
+ if(viewRecord){const rec=cardHistory.find(c=>c.id===viewRecord.id);
+  if(!rec){if(qrDialog.open)qrDialog.close();archiveSheet.close()}
+  else{const changed=rec.redeemed!==viewRecord.redeemed;viewRecord=rec;if(changed&&qrDialog.open)qrDialog.close();showArchiveStatus(rec);renderSheetHistory()}}
+}
+async function apply({member,levels,active,history,seenLevel},first){
+ const old={...activeCard};levelNames.splice(0,levelNames.length,...levels);
+ const played=active.id===old.id?active:history.find(c=>c.id===old.id),grew=!first&&played&&played.earned>old.earned;
+ if(grew&&qrDialog.open&&qrSource===activeCard)qrDialog.close();
+ Object.assign(activeCard,active);cardHistory.splice(0,cardHistory.length,...history);
+ refreshOpenCards();showMember(member,active.business);
+ if(first){document.body.style.visibility='';parent.postMessage({type:'loyalin-portal-shown'},location.origin)}
+ const busy=()=>!!document.querySelector('dialog[open]');
+ if(grew&&!busy())await activeView.playStamps(played,old.earned);
+ if(first||active.id!==old.id||(JSON.stringify(old)!==JSON.stringify(activeCard)&&!grew)||(grew&&busy()))activeView.showCard(activeCard);
+ renderHistory();renderGoal();if(!preview&&!busy())levelUpMoment(seenLevel);
+}
+// Newer data that arrives during an animation waits for it; only the newest is kept.
+let waiting=null,working=false,started=false;
+addEventListener('message',async e=>{
+ if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='loyalin-portal')return;
+ waiting=e.data;if(working)return;working=true;
+ while(waiting){const data=waiting;waiting=null;await apply(data,!started);started=true}
+ working=false;
+});
+if(preview)$('share-active').disabled=$('share-archive').disabled=true;
+parent.postMessage({type:'loyalin-portal-ready'},location.origin);
+})();
+</script></body></html>

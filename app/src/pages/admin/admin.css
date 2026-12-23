@@ -1,0 +1,23 @@
+/* Only what the Business Dashboard styles do not have yet. */
+.admin-tag{display:inline-block;margin-left:4px;padding:3px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent-dark);font-size:10px;font-weight:550;letter-spacing:0;vertical-align:middle}
+.metric strong.admin-money{font-size:clamp(22px,2vw,30px)}
+.admin-busy,.admin-log{display:grid;margin:0;padding:0;list-style:none}
+.admin-busy{gap:18px}
+.admin-busy li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;font-size:13px}
+.admin-busy b{font-weight:600}
+.admin-busy i{grid-column:1/-1;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--accent) calc(var(--share)*100%),var(--accent-soft) 0)}
+.admin-log li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.admin-log li:first-child{border-top:0;padding-top:0}
+.admin-log strong{font-weight:600}
+.admin-log time{flex:none;color:var(--muted);font-size:12px}
+.admin-rows{display:grid;margin:22px 0}
+.admin-rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.admin-rows dt{color:var(--muted)}
+.admin-rows dd{margin:0;text-align:right;font-weight:550}
+.admin-actions{display:flex;flex-wrap:wrap;gap:8px}
+.admin-settings{display:grid;gap:18px;margin-bottom:14px}
+.admin-settings>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.admin-settings>div+div{padding-top:18px;border-top:1px solid var(--line)}
+.admin-settings>div>div{flex:1 1 260px}
+.admin-settings h2{margin:0 0 6px}
+.admin-settings small{color:var(--muted);font-size:12px}

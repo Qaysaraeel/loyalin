@@ -1,0 +1,118 @@
+/* Everything is nested under .masuk so it cannot mix with the dashboard styles. */
+.masuk{
+color-scheme:light;
+&{--ink:#222321;--muted:#6b6d67;--line:#e8e9e5;--paper:#f3f3f1;--white:#fff;--accent:#75569e}
+*{box-sizing:border-box}
+&{background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:is(a,button,input,select):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.brand{display:flex;align-items:center;gap:7px;font-size:23px;font-weight:500;line-height:1;letter-spacing:-.03em}
+.brand img{width:26px;height:25px;object-fit:contain}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:41px;padding:11px 16px;border:0;border-radius:999px;background:var(--white);color:#30342d;font-size:12px;font-weight:550;box-shadow:0 1px 2px #272c2210;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.975)}
+.btn.primary{background:linear-gradient(180deg,#32352c,#22261e);color:#fff;box-shadow:inset 0 1px 0 #ffffff24,0 3px 6px #2b332015}
+.field{display:grid;gap:7px;font-size:13px;font-weight:550}
+/* 16px keeps iPhone from zooming in when a field is tapped. */
+.field input{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font-size:16px;font-weight:400}
+}
+/* A dark woven ground in the card's colours fills the page. The form floats over it on the right, the card on the left. */
+@property --k0{syntax:"<color>";inherits:true;initial-value:#2b369a}
+@property --k1{syntax:"<color>";inherits:true;initial-value:#8450bd}
+@property --k2{syntax:"<color>";inherits:true;initial-value:#d27cae}
+.masuk{transition:--k0 .5s,--k1 .5s,--k2 .5s;position:relative;isolation:isolate;box-sizing:border-box;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,38%);min-height:100dvh;padding:12px;--ground:color-mix(in srgb,var(--k0) 62%,#0b0b10);background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--k1) 50%,transparent),transparent 55%),radial-gradient(ellipse at 45% 110%,color-mix(in srgb,var(--k2) 36%,transparent),transparent 55%),var(--ground)}
+/* The ticket: two pieces with a half-round notch at each end of the perforation. The shadow sits on the pair, so it follows the notches. */
+.masuk-ticket{--notch:12px;container-type:inline-size;grid-area:1/2;align-self:center;justify-self:center;width:100%;max-width:480px;padding:20px clamp(12px,2vw,28px);filter:drop-shadow(0 22px 34px #0b0b1f59)}
+.masuk-stub{padding:clamp(24px,3.6vh,34px) clamp(24px,2.8vw,38px);border-radius:16px 16px 0 0;color:#fff;
+background:radial-gradient(circle at 50% 100%,var(--ground) 2.4px,transparent 3px) 50% 100%/12px 100% repeat-x,radial-gradient(ellipse at 18% 0%,#4a494d 0%,transparent 62%),linear-gradient(160deg,#2b2b2c,#171719);
+position:relative;box-shadow:inset 0 1px 1px #ffffff4d}
+/* The same fine grain as the card's black body. */
+.masuk-stub::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.16;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.94' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+/* Two lines that nearly fill the ticket's width: cqw is a hundredth of that width. */
+.masuk-stub h1{margin:0;font-size:min(18.5cqw,12.5vh);font-weight:500;line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.masuk-form{padding:30px clamp(24px,2.8vw,38px) 32px;border-radius:0 0 16px 16px;background:radial-gradient(circle at 50% 0%,var(--ground) 2.4px,transparent 3px) 50% 0%/12px 100% repeat-x,var(--white);transform-origin:0 0}
+.masuk-stub{mask:radial-gradient(circle at 0 100%,transparent calc(var(--notch) - .5px),#000 var(--notch)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 100%,transparent calc(var(--notch) - .5px),#000 var(--notch)) 100% 0/51% 100% no-repeat}
+.masuk-form{mask:radial-gradient(circle at 0 0,transparent calc(var(--notch) - .5px),#000 var(--notch)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,transparent calc(var(--notch) - .5px),#000 var(--notch)) 100% 0/51% 100% no-repeat}
+.masuk-link{justify-self:center;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:14px;font-weight:500;text-decoration:underline;text-decoration-color:#8b8d86;text-underline-offset:4px}
+.masuk-link:hover{text-decoration-color:currentColor}
+.masuk-forgot{justify-self:end;margin:-12px -10px -10px 0}
+.masuk-sent{margin:0;padding:14px 16px;border-radius:10px;background:var(--paper);font-size:14px;line-height:1.5}.masuk-sent:empty{display:none}
+.masuk-form .btn{width:100%;min-height:52px;border-radius:10px;font-size:15px}
+.masuk-form form{display:grid;gap:16px}
+.masuk-form .field input{min-height:52px;padding:12px 16px;border-color:#8b8d86;transition:border-color .2s,box-shadow .2s}
+.masuk-form .field input::placeholder{color:#74766f}
+.masuk-form .field input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.masuk-form .field input[aria-invalid=true]{border-color:#a83232}
+.masuk-password{position:relative}.masuk-password input{padding-right:56px!important}
+.masuk-password button{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted)}
+.masuk-password button:hover{color:var(--ink)}
+.masuk-error{margin:0;color:#a83232;font-size:14px;line-height:1.4}.masuk-error:empty{display:none}
+.masuk-scene{--pad:clamp(16px,2.4vw,36px);grid-area:1/1;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);min-width:0;padding:var(--pad);color:#fff;container-type:size}
+.masuk-weave{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+.masuk-scene .brand{position:relative;z-index:2;grid-area:1/1;align-self:start;justify-self:start;min-height:44px;color:inherit;text-decoration:none}.masuk-scene .brand img{filter:invert(1)}.masuk-scene .brand:focus-visible{outline-color:#fff}
+/* The card's frame covers the whole scene, over the tagline, so nothing cuts the card while it turns. */
+.masuk-card{position:relative;z-index:1;grid-area:1/1/4/2;display:block;width:calc(100% + 2*var(--pad));height:calc(100% + 2*var(--pad));margin:calc(-1*var(--pad));border:0;background:none}
+.masuk-tagline{grid-area:3/1;margin:0;font-size:clamp(28px,3.1vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.masuk-tagline span{color:#ffffffb8}
+/* Right under the resting card, whose width is set in card.html (.login .scene). */
+.masuk-swatches{--card:min(520px,.76*(100cqw + 2*var(--pad)),.76*(100cqh + 2*var(--pad)));position:relative;z-index:2;grid-area:1/1/4/2;place-self:center;display:flex;transform:translateY(calc(var(--card)/3.24 + 22px + min(20px,2cqh)))}
+.masuk-swatches button{display:grid;place-items:center;width:40px;height:44px;padding:0;border:0;border-radius:50%;background:none}
+.masuk-swatches button::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #ffffff73;transition:transform .2s,box-shadow .2s}
+.masuk-swatches button:hover::before{transform:scale(1.1)}
+.masuk-swatches button[aria-pressed=true]::before{box-shadow:0 0 0 3px var(--ground),0 0 0 4.5px #fff}
+.masuk-swatches button:focus-visible{outline-color:#fff;outline-offset:-2px}
+.masuk-other{margin:0;justify-self:center;color:var(--muted);font-size:14px}.masuk-other .masuk-link{display:inline-flex;align-items:center;padding:0 6px}
+.masuk-back{display:inline-flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin:-10px 0 6px -6px;padding:0 10px 0 2px;border:0;border-radius:8px;background:none;color:#ffffffd9;font-size:14px;font-weight:500}
+.masuk-back:hover{color:#fff}.masuk-back:focus-visible{outline-color:#fff}
+/* Sign-up: more to fill in, so a smaller title leaves the room to the form. */
+.masuk-long .masuk-stub h1{font-size:min(12.5cqw,8vh)}
+.masuk-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 12px}
+.masuk-note{margin:0;color:#5d5f58;font-size:13px;line-height:1.5}
+.masuk-form select{width:100%;min-height:52px;padding:12px 44px 12px 16px;border:1px solid #8b8d86;border-radius:10px;appearance:none;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23222321' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") calc(100% - 16px) 50% no-repeat;color:var(--ink);font-size:16px}
+.masuk-ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0;margin:0;padding:0;border:0}
+.masuk-ways legend{margin-bottom:7px;padding:0;font-size:13px;font-weight:550}
+.masuk-ways label{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1px solid #8b8d86;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer}
+.masuk-ways label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.masuk-ways label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.masuk-ways input{width:18px;height:18px;margin:0;accent-color:var(--accent);outline:0}
+/* On the receipt: nobody may take this for a real bill. */
+.masuk-simulated{margin:0;padding:12px 16px;border-radius:10px;background:#1c1c1e;color:#fff;font-size:14px;font-weight:500;line-height:1.45}
+.masuk-rows{display:grid;gap:12px;margin:0;font-size:14px}
+.masuk-rows div{display:flex;justify-content:space-between;gap:20px}.masuk-rows dt{color:#5d5f58}.masuk-rows dd{margin:0;font-weight:500;text-align:right;overflow-wrap:anywhere}
+.masuk-rows .total{align-items:baseline;padding-top:14px;border-top:1px dashed #8b8d86}.masuk-rows .total dd{font-size:26px;letter-spacing:-.03em}
+.masuk-form a.btn{box-sizing:border-box;text-decoration:none}
+.masuk-stack{display:grid;gap:18px}
+/* On a desktop the ticket fills the height, with the same 24px above, below and to the right (12px here, 12px on the page). */
+@media(min-width:861px){
+.masuk-ticket{align-self:stretch;justify-self:end;max-width:560px;padding:12px;display:grid;grid-template-rows:minmax(auto,2fr) minmax(auto,3fr)}
+.masuk-long .masuk-ticket{grid-template-rows:auto 1fr}
+.masuk-stub,.masuk-form{display:grid;grid-template-columns:minmax(0,1fr)}
+.masuk-stub{align-content:end}.masuk-form{align-content:center}
+}
+@media(max-width:860px){
+.masuk{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0}
+.masuk-scene{--pad:16px;height:clamp(300px,94vw,370px);box-sizing:border-box}
+.masuk-tagline{display:none}
+.masuk-ticket{grid-area:2/1;align-self:start;padding:4px 14px 24px}
+}
+@media(prefers-reduced-motion:no-preference){
+.masuk-ticket{animation:masuk-in .7s cubic-bezier(.22,.72,.24,1) backwards}
+.masuk-tagline{animation:masuk-in .6s cubic-bezier(.22,.72,.24,1) backwards}
+.masuk-form{transition:transform .6s cubic-bezier(.3,.1,.3,1) .35s,opacity .3s linear .68s}
+.torn .masuk-form{transform:translateY(46px) rotate(4deg);opacity:0}
+.masuk-card{animation:masuk-card .9s cubic-bezier(.22,.72,.24,1) backwards}
+}
+@keyframes masuk-in{from{opacity:0;transform:translateY(14px)}}
+@keyframes masuk-card{from{opacity:0;transform:translateY(40px) scale(.94)}}
+body{margin:0}
+/* After a log out the dashboard's styles are still loaded. These keep them off this page. */
+.masuk .brand{padding:0}.masuk .brand span{display:inline}
+.masuk .masuk-form .field{margin:0;color:var(--ink)}
+.masuk .masuk-form .field input{background:var(--white);color:var(--ink)}
+/* The landing navbar's button: a fill grows from a single point at the bottom centre, here in the chosen card's colours. --accent sits behind the white label (contrast 6.5 or more). */
+.masuk .masuk-form .btn.primary{position:relative;isolation:isolate;border:0;background:linear-gradient(180deg,#32352c,#22261e);color:#fff;transition:transform .15s}
+.masuk .masuk-form .btn.primary::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(100deg,var(--k0),var(--accent) 55%,var(--k1));clip-path:circle(0 at 50% 100%);transition:clip-path .5s cubic-bezier(.22,.72,.24,1)}
+.masuk .masuk-form .btn.primary:is(:hover,:focus-visible,:active):enabled{background:linear-gradient(180deg,#32352c,#22261e)}
+.masuk .masuk-form .btn.primary:is(:hover,:focus-visible,:active):enabled::before{clip-path:circle(110% at 50% 100%)}
+@media(prefers-reduced-motion:reduce){.masuk .masuk-form .btn.primary,.masuk .masuk-form .btn.primary::before{transition:none}}
